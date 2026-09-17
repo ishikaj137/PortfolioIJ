@@ -1,0 +1,47 @@
+/* ═══════════════════════════════════════════════════════════
+   WaveTransition — Organic Rising Paper-Wave Foreground
+   Pushed lower to allow more dreamy sky and hero breathing room.
+   ═══════════════════════════════════════════════════════════ */
+
+.wave-transition {
+  position: relative;
+  width: 100%;
+  height: clamp(170px, 22vh, 270px);
+  margin-top: clamp(-155px, -19vh, -210px);
+  margin-bottom: -2px; /* Ensure pixel-perfect seamless join with Work section */
+  z-index: 15;
+  pointer-events: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.wave-transition__back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wave-transition__main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 -5px 12px rgba(18, 48, 88, 0.07));
+}
+
+/* Hand-drawn broken wave figures (Reference 2) */
+.wave-transition__broken-crests {
+  position: absolute;
+  top: -65px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 16;
+}

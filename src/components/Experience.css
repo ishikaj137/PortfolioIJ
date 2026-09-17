@@ -1,0 +1,118 @@
+/* ═══════════════════════════════════════════════════════════
+   Experience — Large Numbered Editorial Entries
+   ═══════════════════════════════════════════════════════════ */
+
+.experience {
+  padding: var(--space-section) 0;
+  border-top: 1px solid var(--border);
+  background: var(--cream);
+  position: relative;
+}
+
+.experience__header {
+  margin-bottom: 80px;
+}
+
+.experience__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.experience__heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  color: var(--text-dark);
+}
+
+/* ── Experience item ── */
+.exp-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  padding-bottom: 60px;
+  margin-bottom: 60px;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.exp-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Large number */
+.exp-item__number {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7vw, 100px);
+  line-height: 0.85;
+  color: var(--text-dark);
+  opacity: 0.06;
+  letter-spacing: -0.04em;
+  min-width: 80px;
+}
+
+.exp-item__body {}
+
+.exp-item__role {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.exp-item__company {
+  font-size: var(--fs-body);
+  color: var(--text-mid);
+  margin-bottom: 4px;
+}
+
+.exp-item__duration {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.exp-item__bullets {}
+
+.exp-item__bullet {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+}
+
+.exp-item__bullet::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--text-light);
+  font-size: 0.75rem;
+}
+
+.exp-item__bullet:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .exp-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .exp-item__number {
+    font-size: 48px;
+  }
+}

@@ -1,0 +1,251 @@
+/* ═══════════════════════════════════════════════════════════
+   Dual-Vinyl Pill Audio Player — Exact Reference 1 Styling
+   Smooth cream pill with rotating vinyl discs on left & right,
+   inset recessed slider with 3D pebble knob, and center dark play/pause button.
+   ═══════════════════════════════════════════════════════════ */
+
+.vinyl-player {
+  position: relative;
+  width: clamp(340px, 30vw, 410px);
+  height: 118px;
+  background: linear-gradient(180deg, #EDE8DF 0%, #E3DDD3 100%);
+  border-radius: 9999px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow:
+    0 22px 50px rgba(18, 48, 88, 0.22),
+    0 6px 14px rgba(0, 0, 0, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #2D2A26;
+  font-family: var(--font-body);
+  user-select: none;
+  backdrop-filter: blur(8px);
+  transform: rotate(-1.5deg);
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s;
+  z-index: 13;
+}
+
+.vinyl-player:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow:
+    0 28px 60px rgba(18, 48, 88, 0.26),
+    0 8px 18px rgba(0, 0, 0, 0.1),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* ── Vinyl Record Discs (Left and Right) ── */
+.vinyl-player__disc-wrap {
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-disc {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: #181715;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.vinyl-disc.is-spinning {
+  animation: vinyl-spin 3.6s linear infinite;
+}
+
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Fine concentric vinyl groove ridges */
+.vinyl-disc__grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    #141312 0px,
+    #141312 1.5px,
+    #242220 2px,
+    #141312 2.5px
+  );
+  opacity: 0.9;
+}
+
+/* Anisotropic sheen reflection lines across vinyl grooves */
+.vinyl-disc__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 35deg at 50% 50%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.16) 40deg,
+    transparent 80deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.16) 220deg,
+    transparent 260deg
+  );
+  pointer-events: none;
+}
+
+/* Olive/khaki-tan paper label */
+.vinyl-disc__label {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 45%, #9E9982 0%, #837E69 75%, #6E6955 100%);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Center spindle hole */
+.vinyl-disc__spindle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #C8C3B8 60%, #8A857B 100%);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Center Controls Area ── */
+.vinyl-player__center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 2px;
+}
+
+/* Monospace Track Title */
+.vinyl-player__title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: #2D2A26;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  margin: 0 0 6px 0;
+  text-align: center;
+}
+
+/* Inset Recessed Slider Track */
+.vinyl-player__slider-track {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  background: #504C46;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  outline: none;
+}
+
+.vinyl-player__slider-fill {
+  height: 100%;
+  background: #3A3631;
+  border-radius: 6px;
+}
+
+/* 3D Pebble Thumb */
+.vinyl-player__slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E6E1D8 55%, #B3ACA0 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform 0.1s;
+}
+
+/* Time Row (0:00 ... 2:00) */
+.vinyl-player__time-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3px;
+  margin-bottom: 5px;
+}
+
+.vinyl-player__time {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #38342E;
+  letter-spacing: 0.02em;
+}
+
+/* Center Circular Dark Play/Pause Button — ONLY play pause */
+.vinyl-player__play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #36322C;
+  color: #FFFFFF;
+  border: none;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-spring), background 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.vinyl-player__play-btn:hover {
+  transform: scale(1.08);
+  background: #24211D;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.vinyl-player__play-btn:active {
+  transform: scale(0.95);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.vinyl-player__play-btn.is-playing {
+  background: #25221E;
+  color: var(--yellow);
+}

@@ -1,0 +1,243 @@
+/* ═══════════════════════════════════════════════════════════
+   Work — Editorial Project Spreads
+   Each project is a visual scene, not a card.
+   ═══════════════════════════════════════════════════════════ */
+
+.work {
+  position: relative;
+  z-index: 10;
+  background: var(--cream);
+  padding-top: 100px;
+}
+
+.work__header {
+  text-align: center;
+  margin-bottom: 120px;
+}
+
+.work__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.work__heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  color: var(--text-dark);
+}
+
+/* ── Project ── */
+.project {
+  margin-bottom: 160px;
+  position: relative;
+}
+
+.project:last-child {
+  margin-bottom: 80px;
+}
+
+/* ── Project header ── */
+.project__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+.project__number {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 10vw, 140px);
+  line-height: 0.85;
+  color: var(--text-dark);
+  opacity: 0.08;
+  letter-spacing: -0.04em;
+}
+
+.project__meta {
+  padding-top: 12px;
+}
+
+.project__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-project);
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.project__subtitle {
+  font-size: var(--fs-body);
+  color: var(--text-mid);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+/* ── Project visual ── */
+.project__visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  margin-bottom: 48px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.project__visual:hover img {
+  transform: scale(1.03);
+}
+
+/* Placeholder state when no screenshot is provided */
+.project__visual-placeholder {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* ── Floating annotations on the project visual ── */
+.project__annotations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.project__annotation {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.project__annotation--tl { top: 20px; left: 20px; }
+.project__annotation--tr { top: 20px; right: 20px; }
+.project__annotation--bl { bottom: 20px; left: 20px; }
+.project__annotation--br { bottom: 20px; right: 20px; }
+
+/* ── Project info grid ── */
+.project__info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 80px;
+  margin-bottom: 40px;
+}
+
+.project__info-block {}
+
+.project__info-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.project__info-text {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-mid);
+}
+
+/* ── Tech tags ── */
+.project__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.project__tech-tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-mid);
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.project__tech-tag:hover {
+  border-color: var(--text-light);
+  color: var(--text-dark);
+}
+
+/* ── Project link ── */
+.project__link {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--olive);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.3s var(--ease-out);
+}
+
+.project__link:hover {
+  gap: 12px;
+}
+
+.project__link-arrow {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.project__link:hover .project__link-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Divider between projects ── */
+.project__divider {
+  width: 60px;
+  height: 1px;
+  background: var(--border-dark);
+  margin: 0 auto 80px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .project__info {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .project { margin-bottom: 100px; }
+  .project__head { grid-template-columns: 1fr; gap: 0; }
+  .project__number { font-size: 64px; margin-bottom: 8px; }
+  .project__annotation { display: none; }
+  .work__header { margin-bottom: 80px; }
+}

@@ -1,0 +1,119 @@
+/* ═══════════════════════════════════════════════════════════
+   Expertise — Oversized Typography + Tech Categories
+   ═══════════════════════════════════════════════════════════ */
+
+.expertise {
+  padding: var(--space-section) 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* ── Large editorial quote ── */
+.expertise__statement {
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.expertise__quote {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.08;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+  max-width: 800px;
+}
+
+.expertise__quote-accent {
+  color: var(--yellow);
+}
+
+.expertise__description {
+  max-width: 520px;
+  margin-top: 32px;
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--text-mid);
+}
+
+/* ── Floating annotations near the statement ── */
+.expertise__deco {
+  position: absolute;
+  top: -20px;
+  right: 10%;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  opacity: 0.4;
+  transform: rotate(12deg);
+}
+
+/* ── Divider ── */
+.expertise__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 64px;
+}
+
+/* ── Tech categories ── */
+.expertise__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.expertise__category {}
+
+.expertise__cat-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.expertise__cat-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expertise__cat-item {
+  font-size: var(--fs-small);
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expertise__cat-item::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--yellow);
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .expertise__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .expertise__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .expertise__deco { display: none; }
+}

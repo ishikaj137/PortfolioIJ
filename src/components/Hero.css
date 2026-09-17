@@ -1,0 +1,421 @@
+/* ═══════════════════════════════════════════════════════════
+   Hero — Full-Screen Illustrated Scene
+   Dreamy sky, warm golden sun, illustrated clouds, retro music player,
+   and tasteful hand-drawn editorial doodles.
+   ═══════════════════════════════════════════════════════════ */
+
+.hero {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  z-index: 1;
+
+  /* Dreamy Sky gradient — rich radial blue for natural light falloff */
+  background:
+    radial-gradient(ellipse 130% 110% at 65% 20%,
+      #6EA8DD 0%,
+      #5596D4 28%,
+      #4488D0 55%,
+      #3578C5 100%
+    );
+}
+
+/* ── SVG noise grain overlay for painterly tactile feel ── */
+.hero__noise {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+}
+
+.hero__noise svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Dreamy Background Clouds across the sky ── */
+.hero__clouds-back {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero__clouds-back svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Layer 3: Dimensional Striped Sun with Warm Golden Glow & Clouds ── */
+.hero__sun-wrap {
+  position: absolute;
+  top: -3%;
+  right: 2%;
+  z-index: 4;
+  width: clamp(180px, 20vw, 290px);
+  height: clamp(180px, 20vw, 290px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Warm golden-yellow ambient light spreading onto the blue sky */
+.hero__sun-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 222, 68, 0.6) 0%,
+    rgba(255, 205, 45, 0.35) 30%,
+    rgba(249, 190, 25, 0.15) 55%,
+    transparent 75%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(16px);
+}
+
+/* Soft atmospheric cloud haze behind the sun */
+.hero__sun-haze {
+  position: absolute;
+  top: 45%;
+  left: 45%;
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(225, 240, 255, 0.18) 45%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+/* 3D Illustrated Striped Sun with WARM YELLOW SHADOW (NO dark/grey shadow!) */
+.hero__sun {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 0 40px rgba(255, 218, 65, 0.85))
+    drop-shadow(0 16px 45px rgba(250, 192, 30, 0.65))
+    drop-shadow(0 32px 75px rgba(240, 165, 15, 0.45));
+}
+
+.hero__sun svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Illustrated clouds hugging the sun ── */
+.hero__sun-cloud {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero__sun-cloud--left {
+  left: -28%;
+  top: 32%;
+  width: 58%;
+  z-index: 6; /* Overlaps edge of the sun */
+  filter: drop-shadow(0 8px 18px rgba(18, 48, 88, 0.12));
+}
+
+.hero__sun-cloud--right {
+  right: -24%;
+  bottom: 8%;
+  width: 60%;
+  z-index: 6;
+  filter: drop-shadow(0 8px 18px rgba(18, 48, 88, 0.12));
+}
+
+.hero__sun-cloud--top {
+  left: -14%;
+  top: 6%;
+  width: 42%;
+  z-index: 3;
+  opacity: 0.88;
+}
+
+/* ── Eyebrow label ── */
+.hero__eyebrow {
+  position: absolute;
+  top: clamp(80px, 12vh, 125px);
+  left: clamp(40px, 8vw, 120px);
+  z-index: 12;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-cream);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: hero-fade 0.8s 0.3s var(--ease-out) forwards;
+}
+
+.hero__eyebrow-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 10px rgba(249, 211, 66, 0.7);
+  flex-shrink: 0;
+}
+
+/* ── Main headline ── */
+.hero__headline {
+  position: absolute;
+  z-index: 10;
+  pointer-events: auto;
+  will-change: transform;
+  inset: 0;
+}
+
+.hero__line {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  color: var(--text-cream);
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: hero-line-in 1s var(--ease-out) forwards;
+  pointer-events: auto;
+}
+
+/* Interactive letters: turn vibrant yellow on hover */
+.hero-char {
+  display: inline-block;
+  color: var(--text-cream);
+  transition: color 0.15s ease, transform 0.18s var(--ease-spring), text-shadow 0.18s;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.hero-char:hover {
+  color: var(--yellow) !important;
+  transform: translateY(-4px);
+  text-shadow: 0 4px 18px rgba(249, 211, 66, 0.65);
+}
+
+.hero__line--1 {
+  top: clamp(135px, 21vh, 205px);
+  left: clamp(40px, 8vw, 120px);
+  animation-delay: 0.5s;
+}
+
+.hero__line--2 {
+  top: clamp(225px, 35vh, 345px);
+  left: clamp(90px, 15vw, 250px);
+  animation-delay: 0.7s;
+}
+
+.hero__line--3 {
+  top: clamp(315px, 49vh, 485px);
+  left: clamp(60px, 10vw, 140px);
+  animation-delay: 0.9s;
+  font-style: italic;
+}
+
+/* ── Floating objects layer ── */
+.hero-object {
+  position: absolute;
+  z-index: 12;
+  will-change: transform;
+}
+
+/* Retro Pill Vinyl Player positioned in middle-right with ample breathing room */
+.hero-object--player {
+  top: clamp(250px, 39vh, 375px);
+  right: clamp(28px, 5.5vw, 110px);
+  z-index: 13;
+}
+
+/* ── Hand-Drawn Editorial Doodles ── */
+.hero-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.doodle {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Hand-drawn cursive 'tune in ♫' + sketched arrow */
+.doodle-tune-in {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.doodle-tune-text {
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFF9E9;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  transform: rotate(-6deg);
+}
+
+.doodle-tune-arrow {
+  margin-top: -2px;
+}
+
+/* Floating musical notes */
+.doodle-music-note {
+  position: absolute;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.doodle-music-note--1 {
+  color: #FFF9E9;
+  opacity: 0.9;
+  animation: float-note 3.2s ease-in-out infinite alternate;
+}
+
+.doodle-music-note--2 {
+  color: var(--yellow);
+  opacity: 0.85;
+  animation: float-note 4s 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes float-note {
+  0% { transform: translateY(0) rotate(-8deg); }
+  100% { transform: translateY(-12px) rotate(10deg); }
+}
+
+/* Accent dots */
+.deco-dot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.deco-dot--yellow {
+  width: 12px;
+  height: 12px;
+  background: var(--yellow);
+  box-shadow: 0 0 12px rgba(249, 211, 66, 0.6);
+}
+
+.deco-dot--ochre {
+  width: 10px;
+  height: 10px;
+  background: #B47828;
+}
+
+.doodle-asterisk-mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-cream);
+  opacity: 0.45;
+}
+
+/* Painterly brush strokes floating above wave */
+.hero-brush-strokes {
+  position: absolute;
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* ── Entrance animations ── */
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ═══ Responsive Adjustments ═══ */
+@media (max-width: 1200px) {
+  .hero-object--player { right: 20px; }
+  .doodle-tune-in { right: 32%; }
+}
+
+@media (max-width: 960px) {
+  .hero__line { font-size: clamp(48px, 8vw, 80px); }
+
+  .hero-object--player {
+    top: auto;
+    bottom: 14%;
+    right: 20px;
+    transform: scale(0.92);
+  }
+
+  .doodle-tune-in { display: none; }
+}
+
+@media (max-width: 768px) {
+  .hero__line {
+    font-size: clamp(38px, 9vw, 56px);
+  }
+
+  .hero__line--1 { top: 18vh; left: 24px; }
+  .hero__line--2 { top: 30vh; left: 40px; }
+  .hero__line--3 { top: 42vh; left: 28px; }
+
+  .hero__eyebrow { left: 24px; top: 85px; font-size: 9px; }
+  .hero__vertical { display: none; }
+
+  .hero-object--player {
+    top: auto;
+    bottom: 10%;
+    right: 50%;
+    transform: translateX(50%) scale(0.88);
+  }
+
+  .hero__sun-cloud--left { width: 45%; }
+  .hero__sun-cloud--right { width: 48%; }
+}
+
+@media (max-width: 480px) {
+  .hero__line {
+    font-size: clamp(30px, 10vw, 44px);
+  }
+
+  .hero-object--player {
+    bottom: 8%;
+    transform: translateX(50%) scale(0.8);
+  }
+}
