@@ -13,7 +13,7 @@ export default function HeroObjects() {
     <div ref={playerRef} className="hero-object hero-object--player">
       <MusicPlayer
         audioSrc="/audio/track.mp3" // Put your MP3 file in public/audio/track.mp3
-        title="Resonance — Lo-Fi Chill"
+        title="Love nwantiti"
         artist="Ishika Jain"
       />
     </div>

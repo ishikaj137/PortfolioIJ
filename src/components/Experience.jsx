@@ -6,7 +6,7 @@ const experiences = [
     number: '01',
     role: 'AI/ML Engineer',
     company: 'Ministry of Tribal Affairs, Govt. of India',
-    duration: '2024 — Present',
+    duration: 'April 2026 — August 2026',
     bullets: [
       'Built TriBot — an AI-powered chatbot for intelligent information retrieval across government resources',
       'Designed and deployed TribalDesk — a document intelligence platform with OCR and semantic search',
@@ -16,13 +16,13 @@ const experiences = [
   },
   {
     number: '02',
-    role: 'Python Developer',
-    company: 'Freelance / Projects',
-    duration: '2023 — 2024',
+    role: 'LEAD & ORGANIZER',
+    company: 'Google Developer Groups on Campus — AITR',
+    duration: '2025 — 2026',
     bullets: [
-      'Built API-first applications using Python and FastAPI',
-      'Developed NLP-based text processing and extraction tools',
-      'Implemented vector search solutions for document retrieval',
+      'Led and organized GDG On Campus AITR initiatives, technical sessions, workshops and developer-focused events.',
+      'Worked across AI/ML, Web Development, App Development, Cloud and event operations.',
+      'Led planning, coordination and execution of campus technical sessions.',
     ],
   },
 ];

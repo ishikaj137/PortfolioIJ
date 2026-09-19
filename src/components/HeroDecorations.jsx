@@ -26,15 +26,14 @@ export default function HeroDecorations() {
           />
         </svg>
 
-        {/* Small warm yellow dot — between headline lines */}
-        <div className="deco-dot deco-dot--yellow" style={{ top: '39%', left: '40%' }} />
+
 
         {/* Small sparkle near the Sun and Clouds */}
         <svg className="doodle doodle--star-sun" style={{ top: '12%', right: '20%' }}
           width="18" height="18" viewBox="0 0 18 18">
           <path
             d="M9,1 Q10,7 16,9 Q10,11 9,17 Q8,11 2,9 Q8,7 9,1 Z"
-            fill="#F9D342"
+            fill="#f9d442"
             opacity="0.85"
           />
         </svg>
@@ -78,8 +77,6 @@ export default function HeroDecorations() {
           ♫
         </div>
 
-        {/* Small gold accent dot near player */}
-        <div className="deco-dot deco-dot--yellow" style={{ top: '60%', right: '6%' }} />
 
       </div>
     </>

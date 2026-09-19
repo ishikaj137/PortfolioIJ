@@ -46,17 +46,16 @@ export default function Contact() {
             </p>
 
             <div className="contact__links">
-              <a href="mailto:hello@ishikajain.com" className="contact__link">
+              <a href="mailto:ishikajn134@gmail.com" className="contact__link">
                 Email ↗
               </a>
-              <a href="#" className="contact__link" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/ishika-jain-622282277/
+" className="contact__link" target="_blank" rel="noopener noreferrer">
                 LinkedIn ↗
               </a>
-              <a href="#" className="contact__link" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/ishikaj137
+" className="contact__link" target="_blank" rel="noopener noreferrer">
                 GitHub ↗
-              </a>
-              <a href="#" className="contact__link" target="_blank" rel="noopener noreferrer">
-                Resume ↗
               </a>
             </div>
           </div>

@@ -14,7 +14,7 @@ import './MusicPlayer.css';
  */
 export default function MusicPlayer({
   audioSrc,
-  title = 'Resonance — Lo-Fi Chill',
+  title = 'Love nwantiti',
   artist = 'Ishika Jain',
   initialDuration = 142, // 2:22 in seconds
 }) {
@@ -118,9 +118,9 @@ export default function MusicPlayer({
             try {
               masterGain.gain.linearRampToValueAtTime(0.001, ctx.currentTime + 0.3);
               setTimeout(() => {
-                try { ctx.close(); } catch {}
+                try { ctx.close(); } catch { }
               }, 350);
-            } catch {}
+            } catch { }
             synthRef.current = null;
           },
         };

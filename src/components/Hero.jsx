@@ -198,7 +198,7 @@ export default function Hero() {
       {/* ── Layer 4: Eyebrow label ── */}
       <div className="hero__eyebrow">
         <span className="hero__eyebrow-dot" />
-        HELLO, I'M ISHIKA JAIN — AI / ML ENGINEER
+        HELLO, I'M ISHIKA JAIN - AI ENGINEER
       </div>
 
       {/* ── Layer 5: Main headline with per-letter interactive hover-yellow effect ── */}
@@ -225,7 +225,7 @@ export default function Hero() {
         position: 'absolute', width: 1, height: 1, overflow: 'hidden',
         clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap'
       }}>
-        Ishika Jain — AI/ML Engineer. I build AI that understands.
+        Ishika Jain - AI/ML Engineer. I build AI that understands.
       </h1>
 
       {/* ── Layer 6: Floating object (Retro Vinyl Music Player ONLY) ── */}
