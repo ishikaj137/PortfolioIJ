@@ -148,4 +148,33 @@
   }
 
   .contact__deco { display: none; }
+
+  .contact__headline {
+    font-size: clamp(36px, 8vw, 56px);
+  }
+
+  .contact__subtext {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__headline {
+    font-size: clamp(28px, 8vw, 42px);
+    margin-bottom: 20px;
+  }
+
+  .contact__subtext {
+    font-size: 0.9375rem;
+    margin-bottom: 32px;
+  }
+
+  .contact__links {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact {
+    padding: 64px 0;
+  }
 }

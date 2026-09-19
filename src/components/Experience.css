@@ -115,4 +115,32 @@
   .exp-item__number {
     font-size: 48px;
   }
+
+  .experience__header {
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exp-item {
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+  }
+
+  .exp-item__number {
+    font-size: 36px;
+    min-width: auto;
+  }
+
+  .exp-item__role {
+    font-size: 1rem;
+  }
+
+  .exp-item__bullet {
+    font-size: 0.875rem;
+  }
+
+  .experience {
+    padding: 64px 0;
+  }
 }

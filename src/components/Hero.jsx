@@ -198,7 +198,7 @@ export default function Hero() {
       {/* ── Layer 4: Eyebrow label ── */}
       <div className="hero__eyebrow">
         <span className="hero__eyebrow-dot" />
-        HELLO, I'M ISHIKA JAIN - AI ENGINEER
+        <span>HELLO, I'M <span className="hero__name">ISHIKA JAIN</span> — AI ENGINEER</span>
       </div>
 
       {/* ── Layer 5: Main headline with per-letter interactive hover-yellow effect ── */}

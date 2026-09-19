@@ -117,3 +117,21 @@
 
   .expertise__deco { display: none; }
 }
+
+@media (max-width: 480px) {
+  .expertise__quote {
+    font-size: clamp(28px, 7vw, 42px);
+  }
+
+  .expertise__statement {
+    margin-bottom: 48px;
+  }
+
+  .expertise__divider {
+    margin-bottom: 40px;
+  }
+
+  .expertise {
+    padding: 64px 0;
+  }
+}

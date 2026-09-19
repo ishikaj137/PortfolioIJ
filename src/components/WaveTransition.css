@@ -45,3 +45,23 @@
   overflow: visible;
   z-index: 16;
 }
+
+/* ── Responsive adjustments ── */
+@media (max-width: 768px) {
+  .wave-transition {
+    height: 100px;
+    margin-top: -50px;
+  }
+
+  .wave-transition__broken-crests {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .wave-transition {
+    height: 80px;
+    margin-top: -40px;
+  }
+}
+

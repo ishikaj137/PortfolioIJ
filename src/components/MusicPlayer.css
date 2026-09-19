@@ -250,3 +250,89 @@
   background: #25221E;
   color: var(--yellow);
 }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .vinyl-player {
+    width: clamp(280px, 80vw, 360px);
+    height: 100px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .vinyl-player__disc-wrap {
+    width: 72px;
+    height: 72px;
+  }
+
+  .vinyl-disc {
+    width: 72px;
+    height: 72px;
+  }
+
+  .vinyl-player__play-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vinyl-player {
+    width: clamp(240px, 75vw, 310px);
+    height: 88px;
+    padding: 8px 10px;
+    gap: 8px;
+    transform: rotate(0deg);
+  }
+
+  .vinyl-player__disc-wrap {
+    width: 60px;
+    height: 60px;
+  }
+
+  .vinyl-disc {
+    width: 60px;
+    height: 60px;
+  }
+
+  .vinyl-disc__label {
+    width: 22px;
+    height: 22px;
+  }
+
+  .vinyl-player__title {
+    font-size: 9px;
+  }
+
+  .vinyl-player__time {
+    font-size: 8px;
+  }
+
+  .vinyl-player__play-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .vinyl-player__slider-thumb {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .vinyl-player {
+    width: clamp(220px, 72vw, 280px);
+    height: 80px;
+    padding: 6px 8px;
+  }
+
+  .vinyl-player__disc-wrap {
+    width: 52px;
+    height: 52px;
+  }
+
+  .vinyl-disc {
+    width: 52px;
+    height: 52px;
+  }
+}
