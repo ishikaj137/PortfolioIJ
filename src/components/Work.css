@@ -1,18 +1,18 @@
 /* ═══════════════════════════════════════════════════════════
    Work — Editorial Project Spreads
-   Each project is a visual scene, not a card.
+   Clean, structured, responsive case-study layout.
    ═══════════════════════════════════════════════════════════ */
 
 .work {
   position: relative;
   z-index: 10;
   background: var(--cream);
-  padding-top: 100px;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(48px, 6vw, 80px);
 }
 
 .work__header {
   text-align: center;
-  margin-bottom: 120px;
+  margin-bottom: clamp(56px, 7vw, 96px);
 }
 
 .work__label {
@@ -22,45 +22,47 @@
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--text-light);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .work__heading {
   font-family: var(--font-display);
   font-size: var(--fs-section);
   color: var(--text-dark);
+  letter-spacing: -0.02em;
 }
 
 /* ── Project ── */
 .project {
-  margin-bottom: 160px;
   position: relative;
+  margin-bottom: clamp(64px, 8vw, 112px);
 }
 
 .project:last-child {
-  margin-bottom: 80px;
+  margin-bottom: 0;
 }
 
 /* ── Project header ── */
 .project__head {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 32px;
+  gap: clamp(18px, 3vw, 36px);
   align-items: start;
-  margin-bottom: 48px;
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
 .project__number {
   font-family: var(--font-display);
-  font-size: clamp(80px, 10vw, 140px);
+  font-size: clamp(64px, 8.5vw, 124px);
   line-height: 0.85;
   color: var(--text-dark);
-  opacity: 0.08;
+  opacity: 0.11;
   letter-spacing: -0.04em;
+  user-select: none;
 }
 
 .project__meta {
-  padding-top: 12px;
+  padding-top: 8px;
 }
 
 .project__title {
@@ -68,45 +70,56 @@
   font-size: var(--fs-project);
   color: var(--text-dark);
   margin-bottom: 10px;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .project__subtitle {
   font-size: var(--fs-body);
   color: var(--text-mid);
-  max-width: 520px;
-  line-height: 1.6;
+  max-width: 560px;
+  line-height: 1.65;
 }
 
 /* ── Project visual ── */
 .project__visual {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  background: var(--cream-dark);
+  background: linear-gradient(145deg, #EFEBE2 0%, #E6E0D4 100%);
   border: 1px solid var(--border);
-  margin-bottom: 48px;
+  margin-bottom: clamp(32px, 4vw, 48px);
   position: relative;
+  padding: clamp(24px, 4vw, 48px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.project__visual img {
-  width: 90%;
-  height: 90%;
-  object-fit: contain;
-  object-position: top center;
+
+.project__frame {
+  width: 100%;
+  max-width: 960px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 20px 50px rgba(26, 26, 26, 0.1),
+    0 4px 12px rgba(26, 26, 26, 0.05);
+  border: 1px solid rgba(26, 26, 26, 0.06);
+}
+
+.project__frame img {
+  width: 100%;
+  height: auto;
   display: block;
-  transition: transform 0.8s var(--ease-out);
+  transition: transform 0.7s var(--ease-out);
 }
 
-.project__visual:hover img {
-  transform: scale(1.03);
+.project__visual:hover .project__frame img {
+  transform: scale(1.02);
 }
 
-/* Placeholder state when no screenshot is provided */
 .project__visual-placeholder {
+  padding: 80px 24px;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.12em;
@@ -115,7 +128,7 @@
   text-align: center;
 }
 
-/* ── Floating annotations on the project visual ── */
+/* ── Floating annotations ── */
 .project__annotations {
   position: absolute;
   inset: 0;
@@ -126,52 +139,42 @@
 .project__annotation {
   position: absolute;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--text-dark);
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(4px);
-  padding: 4px 10px;
-  border-radius: 4px;
+  background: rgba(253, 251, 247, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  padding: 5px 10px;
+  border-radius: 6px;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.project__annotation--tl {
-  top: 20px;
-  left: 20px;
-}
-
-.project__annotation--tr {
-  top: 20px;
-  right: 20px;
-}
-
-.project__annotation--bl {
-  bottom: 20px;
-  left: 20px;
-}
-
-.project__annotation--br {
-  bottom: 20px;
-  right: 20px;
-}
+.project__annotation--tl { top: 16px; left: 16px; }
+.project__annotation--tr { top: 16px; right: 16px; }
+.project__annotation--bl { bottom: 16px; left: 16px; }
+.project__annotation--br { bottom: 16px; right: 16px; }
 
 /* ── Project info grid ── */
 .project__info {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px 80px;
-  margin-bottom: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 64px;
+  margin-bottom: 36px;
 }
 
-.project__info-block {}
+.project__info-block {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
 
 .project__info-label {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--text-light);
@@ -179,33 +182,43 @@
 }
 
 .project__info-text {
-  font-size: 0.9375rem;
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: var(--text-mid);
 }
 
-/* ── Tech tags ── */
+/* ── Footer row: Tech tags + CTA ── */
+.project__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 8px;
+}
+
 .project__tech {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 32px;
 }
 
 .project__tech-tag {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   color: var(--text-mid);
+  background: var(--off-white);
   padding: 5px 12px;
   border: 1px solid var(--border);
-  border-radius: 3px;
-  letter-spacing: 0.03em;
-  transition: border-color 0.3s, color 0.3s;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  transition: border-color 0.25s, color 0.25s, transform 0.25s var(--ease-spring);
 }
 
 .project__tech-tag:hover {
-  border-color: var(--text-light);
+  border-color: var(--border-dark);
   color: var(--text-dark);
+  transform: translateY(-1px);
 }
 
 /* ── Project link ── */
@@ -213,19 +226,27 @@
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: 500;
-  color: var(--olive);
+  color: var(--text-dark);
+  background: var(--off-white);
+  border: 1px solid var(--border-dark);
+  padding: 10px 20px;
+  border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: gap 0.3s var(--ease-out);
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-spring);
+  white-space: nowrap;
 }
 
 .project__link:hover {
-  gap: 12px;
+  background: var(--text-dark);
+  color: var(--text-cream);
+  border-color: var(--text-dark);
+  transform: translateY(-1px);
 }
 
 .project__link-arrow {
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .project__link:hover .project__link-arrow {
@@ -234,96 +255,67 @@
 
 /* ── Divider between projects ── */
 .project__divider {
-  width: 60px;
+  width: min(100%, var(--container-wide));
+  max-width: calc(var(--container-wide) - 96px);
   height: 1px;
-  background: var(--border-dark);
-  margin: 0 auto 80px;
+  background: var(--border);
+  margin: 0 auto clamp(56px, 7vw, 96px);
 }
 
 /* ── Responsive ── */
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .project__info {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .project__annotation {
-    font-size: 8px;
-    padding: 3px 8px;
+    font-size: 9px;
+    padding: 4px 8px;
   }
 }
 
 @media (max-width: 768px) {
-  .project {
-    margin-bottom: 100px;
-  }
-
   .project__head {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 4px;
   }
 
   .project__number {
-    font-size: 64px;
-    margin-bottom: 8px;
+    font-size: 56px;
+  }
+
+  .project__meta {
+    padding-top: 0;
+  }
+
+  .project__visual {
+    padding: 18px;
+    border-radius: 12px;
   }
 
   .project__annotation {
     display: none;
   }
 
-  .work__header {
-    margin-bottom: 80px;
-  }
-
-  .project__visual {
-    aspect-ratio: 4 / 3;
-    margin-bottom: 32px;
-  }
-
-  .project__visual img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .project__subtitle {
-    max-width: 100%;
+  .project__footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
 @media (max-width: 480px) {
-  .project {
-    margin-bottom: 64px;
-  }
-
-  .project__title {
-    font-size: clamp(24px, 6vw, 32px);
-  }
-
   .project__number {
-    font-size: 48px;
+    font-size: 46px;
   }
 
   .project__visual {
-    border-radius: 8px;
-    margin-bottom: 24px;
-  }
-
-  .project__tech {
-    gap: 6px;
+    padding: 12px;
+    border-radius: 10px;
   }
 
   .project__tech-tag {
-    font-size: 0.6875rem;
-    padding: 4px 8px;
-  }
-
-  .work__header {
-    margin-bottom: 56px;
-  }
-
-  .work {
-    padding-top: 64px;
+    font-size: 0.7rem;
+    padding: 4px 10px;
   }
 }

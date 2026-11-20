@@ -1,34 +1,36 @@
 /* ═══════════════════════════════════════════════════════════
    Hero — Full-Screen Illustrated Scene
    Dreamy sky, warm golden sun, illustrated clouds, retro music player,
-   and tasteful hand-drawn editorial doodles.
+   and clean, overlap-free responsive editorial typography.
    ═══════════════════════════════════════════════════════════ */
 
 .hero {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100vh;
-  min-height: 600px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: stretch;
   overflow: hidden;
   z-index: 1;
 
-  /* Dreamy Sky gradient — rich radial blue for natural light falloff */
-  background:
-    radial-gradient(ellipse 130% 110% at 65% 20%,
-      #6EA8DD 0%,
-      #5596D4 28%,
-      #4488D0 55%,
-      #3578C5 100%);
+  background: radial-gradient(
+    ellipse 130% 110% at 65% 20%,
+    #6EA8DD 0%,
+    #5596D4 28%,
+    #4488D0 55%,
+    #3578C5 100%
+  );
 }
 
-/* ── SVG noise grain overlay for painterly tactile feel ── */
+/* ── SVG noise grain overlay ── */
 .hero__noise {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.12;
+  opacity: 0.11;
   mix-blend-mode: overlay;
 }
 
@@ -37,7 +39,7 @@
   height: 100%;
 }
 
-/* ── Dreamy Background Clouds across the sky ── */
+/* ── Background sky clouds ── */
 .hero__clouds-back {
   position: absolute;
   inset: 0;
@@ -52,37 +54,36 @@
   height: 100%;
 }
 
-/* ── Layer 3: Dimensional Striped Sun with Warm Golden Glow & Clouds ── */
+/* ── Dimensional Striped Sun & Clouds ── */
 .hero__sun-wrap {
   position: absolute;
-  top: -3%;
-  right: 2%;
+  top: clamp(-24px, -2.5%, 10px);
+  right: clamp(-10px, 2.5%, 48px);
   z-index: 4;
-  width: clamp(180px, 20vw, 290px);
-  height: clamp(180px, 20vw, 290px);
+  width: clamp(160px, 19vw, 275px);
+  height: clamp(160px, 19vw, 275px);
   will-change: transform;
   pointer-events: none;
 }
 
-/* Warm golden-yellow ambient light spreading onto the blue sky */
 .hero__sun-glow {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 200%;
-  height: 200%;
+  width: 205%;
+  height: 205%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle,
-      rgba(255, 222, 68, 0.6) 0%,
-      rgba(255, 205, 45, 0.35) 30%,
-      rgba(249, 190, 25, 0.15) 55%,
-      transparent 75%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 222, 68, 0.58) 0%,
+    rgba(255, 205, 45, 0.32) 32%,
+    rgba(249, 190, 25, 0.14) 56%,
+    transparent 76%
+  );
   border-radius: 50%;
-  pointer-events: none;
   filter: blur(16px);
 }
 
-/* Soft atmospheric cloud haze behind the sun */
 .hero__sun-haze {
   position: absolute;
   top: 45%;
@@ -90,22 +91,24 @@
   width: 140%;
   height: 140%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle,
-      rgba(255, 255, 255, 0.35) 0%,
-      rgba(225, 240, 255, 0.18) 45%,
-      transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(225, 240, 255, 0.16) 45%,
+    transparent 70%
+  );
   border-radius: 50%;
-  pointer-events: none;
   filter: blur(20px);
 }
 
-/* 3D Illustrated Striped Sun with WARM YELLOW SHADOW (NO dark/grey shadow!) */
 .hero__sun {
   position: relative;
   width: 100%;
   height: 100%;
   filter:
-    drop-shadow(0 0 40px rgba(255, 218, 65, 0.85)) drop-shadow(0 16px 45px rgba(250, 192, 30, 0.65)) drop-shadow(0 32px 75px rgba(240, 165, 15, 0.45));
+    drop-shadow(0 0 36px rgba(255, 218, 65, 0.8))
+    drop-shadow(0 16px 44px rgba(250, 192, 30, 0.6))
+    drop-shadow(0 28px 68px rgba(240, 165, 15, 0.4));
 }
 
 .hero__sun svg {
@@ -113,7 +116,6 @@
   height: 100%;
 }
 
-/* ── Illustrated clouds hugging the sun ── */
 .hero__sun-cloud {
   position: absolute;
   pointer-events: none;
@@ -124,14 +126,13 @@
   top: 32%;
   width: 58%;
   z-index: 6;
-  /* Overlaps edge of the sun */
   filter: drop-shadow(0 8px 18px rgba(18, 48, 88, 0.12));
 }
 
 .hero__sun-cloud--right {
-  right: -24%;
+  right: -22%;
   bottom: 8%;
-  width: 60%;
+  width: 58%;
   z-index: 6;
   filter: drop-shadow(0 8px 18px rgba(18, 48, 88, 0.12));
 }
@@ -141,120 +142,14 @@
   top: 6%;
   width: 42%;
   z-index: 3;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
-/* ── Eyebrow label ── */
-.hero__eyebrow {
-  position: absolute;
-  top: clamp(80px, 12vh, 125px);
-  left: clamp(40px, 8vw, 120px);
-  z-index: 12;
-  font-family: var(--font-mono);
-  font-size: clamp(14px, 1.4vw, 18px);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-cream);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  opacity: 0;
-  animation: hero-fade 0.8s 0.3s var(--ease-out) forwards;
-}
-
-.hero__name {
-  font-size: 1.14em;
-  font-weight: 700;
-  color: var(--yellow);
-  letter-spacing: 0.12em;
-}
-
-.hero__eyebrow-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--yellow);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
-  flex-shrink: 0;
-}
-
-/* ── Main headline ── */
-.hero__headline {
-  position: absolute;
-  z-index: 10;
-  pointer-events: auto;
-  will-change: transform;
-  inset: 0;
-}
-
-.hero__line {
-  position: absolute;
-  font-family: var(--font-display);
-  font-size: var(--fs-hero);
-  font-weight: 350;
-  color: var(--text-cream);
-  white-space: nowrap;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  opacity: 0;
-  animation: hero-line-in 1s var(--ease-out) forwards;
-  pointer-events: auto;
-}
-
-/* Interactive letters: turn vibrant yellow on hover */
-.hero-char {
-  display: inline-block;
-  color: var(--text-cream);
-  transition: color 0.15s ease, transform 0.18s var(--ease-spring), text-shadow 0.18s;
-  pointer-events: auto;
-  cursor: default;
-}
-
-.hero-char:hover {
-  color: var(--yellow) !important;
-  transform: translateY(-4px);
-  text-shadow: 0 4px 18px rgba(249, 212, 66, 0.18);
-}
-
-.hero__line--1 {
-  top: clamp(135px, 21vh, 205px);
-  left: clamp(40px, 8vw, 120px);
-  animation-delay: 0.5s;
-}
-
-.hero__line--2 {
-  top: clamp(225px, 35vh, 345px);
-  left: clamp(90px, 15vw, 250px);
-  animation-delay: 0.7s;
-}
-
-.hero__line--3 {
-  top: clamp(315px, 49vh, 485px);
-  left: clamp(60px, 10vw, 140px);
-  animation-delay: 0.9s;
-  font-style: italic;
-}
-
-/* ── Floating objects layer ── */
-.hero-object {
-  position: absolute;
-  z-index: 12;
-  will-change: transform;
-}
-
-/* Retro Pill Vinyl Player positioned in middle-right with ample breathing room */
-.hero-object--player {
-  top: clamp(250px, 39vh, 375px);
-  right: clamp(28px, 5.5vw, 110px);
-  z-index: 13;
-}
-
-/* ── Hand-Drawn Editorial Doodles ── */
+/* ── Subtle background sparkles ── */
 .hero-deco {
   position: absolute;
   inset: 0;
-  z-index: 8;
+  z-index: 5;
   pointer-events: none;
   will-change: transform;
 }
@@ -264,31 +159,164 @@
   pointer-events: none;
 }
 
-/* Hand-drawn cursive 'tune in ♫' + sketched arrow */
+/* ── Main Responsive Grid Stage ── */
+.hero__inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding:
+    clamp(96px, 13vh, 136px)
+    clamp(24px, 5vw, 64px)
+    clamp(120px, 17vh, 180px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+/* ── Left column: Eyebrow + Headline ── */
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 2.8vh, 30px);
+  will-change: transform;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.15vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-cream);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+  opacity: 0;
+  animation: hero-fade 0.75s 0.15s var(--ease-out) forwards;
+}
+
+.hero__name {
+  font-size: 1.08em;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 0.12em;
+}
+
+.hero__eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 12px rgba(249, 211, 66, 0.85);
+  flex-shrink: 0;
+}
+
+.hero__headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.04em;
+  margin: 0;
+}
+
+.hero__line {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  color: var(--text-cream);
+  white-space: nowrap;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  animation: hero-line-in 0.85s var(--ease-out) forwards;
+  text-shadow: 0 8px 28px rgba(18, 48, 88, 0.16);
+}
+
+.hero__line--1 {
+  animation-delay: 0.3s;
+}
+
+.hero__line--2 {
+  padding-left: clamp(28px, 4.5vw, 76px);
+  animation-delay: 0.45s;
+}
+
+.hero__line--3 {
+  padding-left: clamp(10px, 1.8vw, 28px);
+  animation-delay: 0.6s;
+  font-style: italic;
+}
+
+.hero-char {
+  display: inline-block;
+  color: var(--text-cream);
+  transition:
+    color 0.15s ease,
+    transform 0.2s var(--ease-spring),
+    text-shadow 0.2s ease;
+  cursor: default;
+}
+
+.hero-char:hover {
+  color: var(--yellow);
+  transform: translateY(-5px);
+  text-shadow: 0 6px 22px rgba(249, 211, 66, 0.32);
+}
+
+/* ── Right column: Vinyl Music Player + Anchored Doodles ── */
+.hero__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: clamp(24px, 8vh, 88px);
+}
+
+.hero-object--player {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 13;
+  will-change: transform;
+  opacity: 0;
+  animation: hero-fade 0.85s 0.55s var(--ease-out) forwards;
+}
+
+/* Anchored 'tune in ♫' + curved arrow pointing directly at the player */
 .doodle-tune-in {
   position: absolute;
+  bottom: calc(100% + 10px);
+  left: -38px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   pointer-events: none;
 }
 
 .doodle-tune-text {
-  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive, sans-serif;
-  font-size: 20px;
+  font-family: var(--font-script);
+  font-size: 24px;
   font-weight: 700;
   color: #FFF9E9;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-  transform: rotate(-6deg);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(18, 48, 88, 0.22);
+  transform: rotate(-7deg);
+  white-space: nowrap;
 }
 
 .doodle-tune-arrow {
   margin-top: -2px;
+  margin-left: 24px;
 }
 
-/* Floating musical notes */
 .doodle-music-note {
   position: absolute;
   font-size: 20px;
@@ -297,63 +325,28 @@
 }
 
 .doodle-music-note--1 {
+  left: -26px;
+  top: 56%;
   color: #FFF9E9;
-  opacity: 0.9;
+  opacity: 0.92;
   animation: float-note 3.2s ease-in-out infinite alternate;
 }
 
 .doodle-music-note--2 {
+  left: -46px;
+  top: 22%;
   color: var(--yellow);
-  opacity: 0.85;
-  animation: float-note 4s 1.2s ease-in-out infinite alternate;
+  opacity: 0.9;
+  animation: float-note 4s 1.1s ease-in-out infinite alternate;
 }
 
 @keyframes float-note {
   0% {
     transform: translateY(0) rotate(-8deg);
   }
-
   100% {
-    transform: translateY(-12px) rotate(10deg);
+    transform: translateY(-10px) rotate(10deg);
   }
-}
-
-/* Accent dots */
-.deco-dot {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.deco-dot--yellow {
-  width: 12px;
-  height: 12px;
-  background: var(--yellow);
-  box-shadow: 0 0 12px rgba(249, 212, 66, 0);
-}
-
-.deco-dot--ochre {
-  width: 10px;
-  height: 10px;
-  background: #B47828;
-}
-
-.doodle-asterisk-mark {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-cream);
-  opacity: 0.45;
-}
-
-/* Painterly brush strokes floating above wave */
-.hero-brush-strokes {
-  position: absolute;
-  pointer-events: none;
-  z-index: 7;
 }
 
 /* ── Entrance animations ── */
@@ -362,7 +355,6 @@
     opacity: 0;
     transform: translateY(16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -372,118 +364,93 @@
 @keyframes hero-line-in {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(32px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* ═══ Responsive Adjustments ═══ */
-@media (max-width: 1200px) {
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__line,
   .hero-object--player {
-    right: 20px;
+    opacity: 1;
+    animation: none;
   }
-
-  .doodle-tune-in {
-    right: 32%;
+  .doodle-music-note {
+    animation: none;
   }
 }
 
-@media (max-width: 960px) {
-  .hero__line {
-    font-size: clamp(48px, 8vw, 80px);
+/* ═══ Responsive Adjustments ═══ */
+@media (max-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: clamp(32px, 5vh, 52px);
+    padding:
+      clamp(92px, 12vh, 116px)
+      clamp(24px, 5vw, 48px)
+      clamp(108px, 14vh, 140px);
   }
 
-  .hero-object--player {
-    top: auto;
-    bottom: 14%;
-    right: 20px;
-    transform: scale(0.92);
+  .hero__stage {
+    align-items: center;
+    padding-top: 12px;
   }
 
   .doodle-tune-in {
-    display: none;
+    left: -18px;
+    bottom: calc(100% + 6px);
+  }
+
+  .doodle-tune-text {
+    font-size: 21px;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 560px;
+    min-height: 100svh;
   }
 
-  .hero__line {
-    font-size: clamp(34px, 9vw, 50px);
-    line-height: 1.1;
-  }
-
-  .hero__line--1 {
-    top: 120px;
-    left: 20px;
-  }
-
-  .hero__line--2 {
-    top: 184px;
-    left: 36px;
-  }
-
-  .hero__line--3 {
-    top: 248px;
-    left: 24px;
+  .hero__inner {
+    padding: 88px 20px 104px;
+    gap: 36px;
   }
 
   .hero__eyebrow {
-    left: 20px;
-    top: 74px;
     font-size: 11px;
-    letter-spacing: 0.08em;
-    max-width: calc(100vw - 80px);
-    white-space: normal;
-    line-height: 1.4;
+    letter-spacing: 0.1em;
+    max-width: calc(100% - 56px);
   }
 
-  .hero__vertical {
-    display: none;
+  .hero__line {
+    font-size: clamp(40px, 11vw, 64px);
+    line-height: 1.02;
   }
 
-  /* Robust flex-centered player: parallax translateY won't break horizontal centering */
-  .hero-object--player {
-    top: auto;
-    bottom: clamp(75px, 12vh, 105px);
-    left: 0;
-    right: 0;
-    width: 100%;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    pointer-events: auto;
+  .hero__line--2 {
+    padding-left: clamp(18px, 5vw, 36px);
+  }
+
+  .hero__line--3 {
+    padding-left: clamp(6px, 2vw, 16px);
   }
 
   .hero__sun-wrap {
-    width: 130px;
-    height: 130px;
+    width: 128px;
+    height: 128px;
     top: -12px;
-    right: -12px;
-  }
-
-  .hero__sun-cloud--left {
-    width: 50%;
-  }
-
-  .hero__sun-cloud--right {
-    width: 54%;
+    right: -14px;
   }
 
   .hero__sun-cloud--top {
     display: none;
   }
 
-  .deco-dot,
   .doodle-tune-in,
   .doodle-music-note,
   .doodle--sparkle-left {
@@ -492,105 +459,34 @@
 }
 
 @media (max-width: 480px) {
-  .hero {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 520px;
-  }
-
-  .hero__line {
-    font-size: clamp(30px, 9.2vw, 42px);
-    white-space: normal;
-    max-width: calc(100vw - 40px);
-  }
-
-  .hero__line--1 {
-    top: 112px;
-    left: 18px;
-  }
-
-  .hero__line--2 {
-    top: 172px;
-    left: 32px;
-  }
-
-  .hero__line--3 {
-    top: 232px;
-    left: 22px;
+  .hero__inner {
+    padding: 82px 18px 92px;
+    gap: 30px;
   }
 
   .hero__eyebrow {
-    left: 18px;
-    top: 70px;
     font-size: 10px;
-    letter-spacing: 0.06em;
-    max-width: calc(100vw - 85px);
-    white-space: normal;
-    line-height: 1.4;
+    letter-spacing: 0.08em;
+    max-width: 100%;
   }
 
-  .hero-object--player {
-    bottom: clamp(68px, 11vh, 88px);
-    left: 0;
-    right: 0;
-    width: 100%;
-    margin: 0;
-    display: flex;
-    justify-content: center;
+  .hero__line {
+    font-size: clamp(34px, 10.5vw, 48px);
+    white-space: normal;
+  }
+
+  .hero__line--2 {
+    padding-left: 16px;
+  }
+
+  .hero__line--3 {
+    padding-left: 6px;
   }
 
   .hero__sun-wrap {
-    width: 105px;
-    height: 105px;
+    width: 104px;
+    height: 104px;
     top: -10px;
     right: -10px;
-  }
-}
-
-@media (max-width: 360px) {
-  .hero__line {
-    font-size: clamp(26px, 8.5vw, 34px);
-  }
-
-  .hero__line--1 {
-    top: 104px;
-    left: 14px;
-  }
-
-  .hero__line--2 {
-    top: 156px;
-    left: 24px;
-  }
-
-  .hero__line--3 {
-    top: 208px;
-    left: 16px;
-  }
-
-  .hero-object--player {
-    bottom: 58px;
-  }
-}
-
-/* Compact screens (small phone height or landscape) */
-@media (max-height: 620px) {
-  .hero__line {
-    font-size: 28px;
-  }
-
-  .hero__line--1 {
-    top: 96px;
-  }
-
-  .hero__line--2 {
-    top: 140px;
-  }
-
-  .hero__line--3 {
-    top: 184px;
-  }
-
-  .hero-object--player {
-    bottom: 45px;
   }
 }

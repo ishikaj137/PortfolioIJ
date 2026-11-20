@@ -29,6 +29,7 @@ export default function Expertise() {
       <div className="container">
         {/* Editorial statement */}
         <div ref={quoteRef} className={`expertise__statement reveal${quoteVisible ? ' is-visible' : ''}`}>
+          <p className="expertise__eyebrow">About &amp; Capabilities</p>
           <h2 className="expertise__quote">
             AI, But Make<br />
             It <span className="expertise__quote-accent">Useful.</span>
@@ -39,7 +40,6 @@ export default function Expertise() {
             The work I care about most sits between research and production.
           </p>
 
-          {/* Floating decoration */}
           <span className="expertise__deco" aria-hidden="true">
             {'{ problem → system }'}
           </span>
@@ -53,11 +53,11 @@ export default function Expertise() {
           {categories.map((cat) => (
             <div key={cat.label} className="expertise__category">
               <h3 className="expertise__cat-label">{cat.label}</h3>
-              <div className="expertise__cat-items">
+              <ul className="expertise__cat-items">
                 {cat.items.map((item) => (
-                  <span key={item} className="expertise__cat-item">{item}</span>
+                  <li key={item} className="expertise__cat-item">{item}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

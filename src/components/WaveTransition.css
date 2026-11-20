@@ -1,67 +1,45 @@
 /* ═══════════════════════════════════════════════════════════
    WaveTransition — Organic Rising Paper-Wave Foreground
-   Pushed lower to allow more dreamy sky and hero breathing room.
+   Seamless, distortion-free join between the sticky sky hero
+   and the warm cream content canvas.
    ═══════════════════════════════════════════════════════════ */
 
 .wave-transition {
   position: relative;
   width: 100%;
-  height: clamp(170px, 22vh, 270px);
-  margin-top: clamp(-155px, -19vh, -210px);
-  margin-bottom: -2px; /* Ensure pixel-perfect seamless join with Work section */
+  height: clamp(96px, 13vh, 160px);
+  margin-top: clamp(-140px, -11.5vh, -76px);
+  margin-bottom: -2px;
   z-index: 15;
   pointer-events: none;
   background: transparent;
-  overflow: visible;
+  overflow: hidden;
 }
 
-.wave-transition__back {
+.wave-transition__back,
+.wave-transition__main {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
   pointer-events: none;
 }
 
 .wave-transition__main {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  filter: drop-shadow(0 -5px 12px rgba(18, 48, 88, 0.07));
+  filter: drop-shadow(0 -6px 14px rgba(18, 48, 88, 0.08));
 }
 
-/* Hand-drawn broken wave figures (Reference 2) */
-.wave-transition__broken-crests {
-  position: absolute;
-  top: -65px;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 16;
-}
-
-/* ── Responsive adjustments ── */
 @media (max-width: 768px) {
   .wave-transition {
-    height: 100px;
-    margin-top: -50px;
-  }
-
-  .wave-transition__broken-crests {
-    display: none;
+    height: 84px;
+    margin-top: -64px;
   }
 }
 
 @media (max-width: 480px) {
   .wave-transition {
-    height: 80px;
-    margin-top: -40px;
+    height: 68px;
+    margin-top: -52px;
   }
 }
-

@@ -18,12 +18,17 @@ export default function Contact() {
           </svg>
         </div>
 
-        {/* Floating decoration — yellow circle */}
+        {/* Floating decoration — striped yellow circle */}
         <div className="contact__deco" aria-hidden="true">
           <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="contact-stripes" patternUnits="userSpaceOnUse"
-                width="8" height="8" patternTransform="rotate(45)">
+              <pattern
+                id="contact-stripes"
+                patternUnits="userSpaceOnUse"
+                width="8"
+                height="8"
+                patternTransform="rotate(45)"
+              >
                 <rect width="4" height="8" fill="#F9D342" />
                 <rect x="4" width="4" height="8" fill="#FCEAA0" />
               </pattern>
@@ -34,28 +39,37 @@ export default function Contact() {
 
         <div className="container">
           <div ref={ref} className={`contact__inner reveal${isVisible ? ' is-visible' : ''}`}>
+            <p className="contact__eyebrow">Get in Touch</p>
             <h2 className="contact__headline">
-              Let's Build<br />
+              Let&apos;s Build<br />
               Something<br />
               <span className="contact__headline-accent">Useful.</span>
             </h2>
 
             <p className="contact__subtext">
-              I'm always open to discussing new projects, collaborations,
-              or interesting problems worth solving.
+              I&apos;m always open to discussing new projects, collaborations,
+              or interesting AI problems worth solving.
             </p>
 
             <div className="contact__links">
-              <a href="mailto:ishikajn134@gmail.com" className="contact__link">
-                Email ↗
+              <a href="mailto:ishikajn134@gmail.com" className="contact__link contact__link--primary">
+                Email <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://www.linkedin.com/in/ishika-jain-622282277/
-" className="contact__link" target="_blank" rel="noopener noreferrer">
-                LinkedIn ↗
+              <a
+                href="https://www.linkedin.com/in/ishika-jain-622282277/"
+                className="contact__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://github.com/ishikaj137
-" className="contact__link" target="_blank" rel="noopener noreferrer">
-                GitHub ↗
+              <a
+                href="https://github.com/ishikaj137"
+                className="contact__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>

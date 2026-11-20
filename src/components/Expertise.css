@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   Expertise — Oversized Typography + Tech Categories
+   Expertise — Editorial Statement + Structured Tech Stack
    ═══════════════════════════════════════════════════════════ */
 
 .expertise {
@@ -7,71 +7,97 @@
   position: relative;
   overflow: hidden;
   background: var(--cream);
+  border-top: 1px solid var(--border);
 }
 
-/* ── Large editorial quote ── */
 .expertise__statement {
-  margin-bottom: 80px;
+  margin-bottom: clamp(48px, 6vw, 72px);
   position: relative;
+}
+
+.expertise__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-light);
+  margin-bottom: 18px;
 }
 
 .expertise__quote {
   font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 80px);
-  line-height: 1.08;
+  font-size: clamp(38px, 5.8vw, 76px);
+  line-height: 1.06;
   color: var(--text-dark);
   letter-spacing: -0.02em;
-  max-width: 800px;
+  max-width: 780px;
 }
 
+/* High-contrast editorial highlight (fixes illegible yellow-on-cream) */
 .expertise__quote-accent {
-  color: var(--yellow);
+  font-style: italic;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, transparent 58%, rgba(249, 211, 66, 0.65) 58%, rgba(249, 211, 66, 0.65) 92%, transparent 92%);
+  padding: 0 6px 0 2px;
+  border-radius: 3px;
 }
 
 .expertise__description {
-  max-width: 520px;
-  margin-top: 32px;
+  max-width: 540px;
+  margin-top: 28px;
   font-size: var(--fs-body);
   line-height: 1.75;
   color: var(--text-mid);
 }
 
-/* ── Floating annotations near the statement ── */
 .expertise__deco {
   position: absolute;
-  top: -20px;
-  right: 10%;
+  top: 8px;
+  right: 4%;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--text-light);
-  opacity: 0.4;
-  transform: rotate(12deg);
+  opacity: 0.55;
+  transform: rotate(8deg);
+  pointer-events: none;
 }
 
-/* ── Divider ── */
 .expertise__divider {
   width: 100%;
   height: 1px;
   background: var(--border);
-  margin-bottom: 64px;
+  margin-bottom: clamp(40px, 5vw, 56px);
 }
 
 /* ── Tech categories ── */
 .expertise__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 48px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
 }
 
-.expertise__category {}
+.expertise__category {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s;
+}
+
+.expertise__category:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-dark);
+  box-shadow: 0 12px 28px rgba(26, 26, 26, 0.05);
+}
 
 .expertise__cat-label {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--text-dark);
   margin-bottom: 16px;
   padding-bottom: 12px;
@@ -81,57 +107,48 @@
 .expertise__cat-items {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .expertise__cat-item {
-  font-size: var(--fs-small);
+  font-size: 0.92rem;
   color: var(--text-mid);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .expertise__cat-item::before {
   content: '';
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--amber);
   flex-shrink: 0;
 }
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
   .expertise__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expertise__deco {
+    display: none;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 560px) {
   .expertise__grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 16px;
   }
 
-  .expertise__deco { display: none; }
-}
+  .expertise__category {
+    padding: 20px;
+  }
 
-@media (max-width: 480px) {
   .expertise__quote {
-    font-size: clamp(28px, 7vw, 42px);
-  }
-
-  .expertise__statement {
-    margin-bottom: 48px;
-  }
-
-  .expertise__divider {
-    margin-bottom: 40px;
-  }
-
-  .expertise {
-    padding: 64px 0;
+    font-size: clamp(32px, 9vw, 46px);
   }
 }

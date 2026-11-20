@@ -69,62 +69,71 @@ const projects = [
 ];
 
 function Project({ project }) {
-  const [ref, isVisible] = useInView({ threshold: 0.05 });
+  const [headRef, headVisible] = useInView();
+  const [bodyRef, bodyVisible] = useInView();
 
   return (
-    <article ref={ref} className={`project reveal${isVisible ? ' is-visible' : ''}`}>
+    <article className="project">
       <div className="container container--wide">
-        {/* Head: oversized number + title */}
-        <div className="project__head">
-          <span className="project__number">{project.number}</span>
+        {/* Head: oversized editorial number + title */}
+        <div ref={headRef} className={`project__head reveal${headVisible ? ' is-visible' : ''}`}>
+          <span className="project__number" aria-hidden="true">{project.number}</span>
           <div className="project__meta">
             <h3 className="project__title">{project.title}</h3>
             <p className="project__subtitle">{project.subtitle}</p>
           </div>
         </div>
 
-        {/* Large visual — user will add their own screenshots */}
-        <div className="project__visual">
-          {/* Floating annotations over the visual */}
-          <div className="project__annotations">
-            {project.annotations.map((a) => (
-              <span key={a.pos} className={`project__annotation project__annotation--${a.pos}`}>
-                {a.text}
-              </span>
+        {/* Visual showcase */}
+        <div ref={bodyRef} className={`reveal${bodyVisible ? ' is-visible' : ''}`}>
+          <div className="project__visual">
+            <div className="project__annotations" aria-hidden="true">
+              {project.annotations.map((a) => (
+                <span key={a.pos} className={`project__annotation project__annotation--${a.pos}`}>
+                  {a.text}
+                </span>
+              ))}
+            </div>
+
+            {project.image ? (
+              <div className="project__frame">
+                <img src={project.image} alt={`${project.title} interface preview`} loading="lazy" />
+              </div>
+            ) : (
+              <div className="project__visual-placeholder">
+                Screenshot coming soon
+              </div>
+            )}
+          </div>
+
+          {/* Info grid */}
+          <div className="project__info">
+            {project.info.map((block) => (
+              <div key={block.label} className="project__info-block">
+                <p className="project__info-label">{block.label}</p>
+                <p className="project__info-text">{block.text}</p>
+              </div>
             ))}
           </div>
 
-          {/* Screenshot image or placeholder */}
-          {project.image ? (
-            <img src={project.image} alt={project.title} />
-          ) : (
-            <div className="project__visual-placeholder">
-              Screenshot coming soon
+          {/* Tech tags & Link footer */}
+          <div className="project__footer">
+            <div className="project__tech">
+              {project.tech.map((t) => (
+                <span key={t} className="project__tech-tag">{t}</span>
+              ))}
             </div>
-          )}
-        </div>
 
-        {/* Info grid */}
-        <div className="project__info">
-          {project.info.map((block) => (
-            <div key={block.label} className="project__info-block">
-              <p className="project__info-label">{block.label}</p>
-              <p className="project__info-text">{block.text}</p>
-            </div>
-          ))}
+            <a
+              href={project.liveUrl}
+              className="project__link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Project <span className="project__link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
-
-        {/* Tech tags */}
-        <div className="project__tech">
-          {project.tech.map((t) => (
-            <span key={t} className="project__tech-tag">{t}</span>
-          ))}
-        </div>
-
-        {/* Link */}
-        <a href={project.liveUrl} className="project__link" target="_blank" rel="noopener noreferrer">
-          View Project <span className="project__link-arrow">→</span>
-        </a>
       </div>
     </article>
   );
@@ -144,7 +153,7 @@ export default function Work() {
 
       {projects.map((p, i) => (
         <div key={p.number}>
-          {i > 0 && <div className="project__divider" />}
+          {i > 0 && <div className="project__divider" aria-hidden="true" />}
           <Project project={p} />
         </div>
       ))}

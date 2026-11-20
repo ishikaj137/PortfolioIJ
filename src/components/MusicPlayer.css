@@ -1,14 +1,14 @@
 /* ═══════════════════════════════════════════════════════════
-   Dual-Vinyl Pill Audio Player — Exact Reference 1 Styling
+   Dual-Vinyl Pill Audio Player
    Smooth cream pill with rotating vinyl discs on left & right,
    inset recessed slider with 3D pebble knob, and center dark play/pause button.
    ═══════════════════════════════════════════════════════════ */
 
 .vinyl-player {
   position: relative;
-  width: clamp(340px, 30vw, 410px);
+  width: clamp(320px, 31vw, 412px);
   height: 118px;
-  background: linear-gradient(180deg, #EDE8DF 0%, #E3DDD3 100%);
+  background: linear-gradient(180deg, #EFEBE3 0%, #E3DDD3 100%);
   border-radius: 9999px;
   padding: 14px 18px;
   display: flex;
@@ -16,7 +16,7 @@
   justify-content: space-between;
   gap: 14px;
   box-shadow:
-    0 22px 50px rgba(18, 48, 88, 0.22),
+    0 22px 50px rgba(18, 48, 88, 0.24),
     0 6px 14px rgba(0, 0, 0, 0.08),
     inset 0 2px 0 rgba(255, 255, 255, 0.95),
     inset 0 -2px 0 rgba(0, 0, 0, 0.08);
@@ -26,20 +26,28 @@
   user-select: none;
   backdrop-filter: blur(8px);
   transform: rotate(-1.5deg);
-  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s;
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-out);
   z-index: 13;
 }
 
 .vinyl-player:hover {
   transform: rotate(0deg) translateY(-3px);
   box-shadow:
-    0 28px 60px rgba(18, 48, 88, 0.26),
+    0 28px 60px rgba(18, 48, 88, 0.28),
     0 8px 18px rgba(0, 0, 0, 0.1),
     inset 0 2px 0 rgba(255, 255, 255, 1),
     inset 0 -2px 0 rgba(0, 0, 0, 0.08);
 }
 
-/* ── Vinyl Record Discs (Left and Right) ── */
+.vinyl-player.is-playing {
+  box-shadow:
+    0 24px 56px rgba(18, 48, 88, 0.28),
+    0 0 24px rgba(249, 211, 66, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* ── Vinyl Record Discs ── */
 .vinyl-player__disc-wrap {
   width: 86px;
   height: 86px;
@@ -70,44 +78,40 @@
 }
 
 @keyframes vinyl-spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* Fine concentric vinyl groove ridges */
 .vinyl-disc__grooves {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle at center,
-      #141312 0px,
-      #141312 1.5px,
-      #242220 2px,
-      #141312 2.5px);
+  background: repeating-radial-gradient(
+    circle at center,
+    #141312 0px,
+    #141312 1.5px,
+    #242220 2px,
+    #141312 2.5px
+  );
   opacity: 0.9;
 }
 
-/* Anisotropic sheen reflection lines across vinyl grooves */
 .vinyl-disc__sheen {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(from 35deg at 50% 50%,
-      transparent 0deg,
-      rgba(255, 255, 255, 0.16) 40deg,
-      transparent 80deg,
-      transparent 180deg,
-      rgba(255, 255, 255, 0.16) 220deg,
-      transparent 260deg);
+  background: conic-gradient(
+    from 35deg at 50% 50%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.16) 40deg,
+    transparent 80deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.16) 220deg,
+    transparent 260deg
+  );
   pointer-events: none;
 }
 
-/* Olive/khaki-tan paper label */
 .vinyl-disc__label {
   position: relative;
   width: 28px;
@@ -122,7 +126,6 @@
   z-index: 2;
 }
 
-/* Center spindle hole */
 .vinyl-disc__spindle {
   width: 6px;
   height: 6px;
@@ -142,7 +145,6 @@
   padding: 0 2px;
 }
 
-/* Monospace Track Title */
 .vinyl-player__title {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -157,7 +159,6 @@
   text-align: center;
 }
 
-/* Inset Recessed Slider Track */
 .vinyl-player__slider-track {
   position: relative;
   width: 100%;
@@ -168,7 +169,6 @@
   box-shadow:
     inset 0 2px 4px rgba(0, 0, 0, 0.65),
     0 1px 0 rgba(255, 255, 255, 0.85);
-  outline: none;
 }
 
 .vinyl-player__slider-fill {
@@ -177,7 +177,6 @@
   border-radius: 6px;
 }
 
-/* 3D Pebble Thumb */
 .vinyl-player__slider-thumb {
   position: absolute;
   top: 50%;
@@ -193,7 +192,6 @@
   transition: transform 0.1s;
 }
 
-/* Time Row (0:00 ... 2:00) */
 .vinyl-player__time-row {
   width: 100%;
   display: flex;
@@ -211,7 +209,6 @@
   letter-spacing: 0.02em;
 }
 
-/* Center Circular Dark Play/Pause Button — ONLY play pause */
 .vinyl-player__play-btn {
   width: 36px;
   height: 36px;
@@ -228,7 +225,6 @@
   justify-content: center;
   cursor: pointer;
   transition: transform 0.15s var(--ease-spring), background 0.2s, box-shadow 0.2s;
-  outline: none;
 }
 
 .vinyl-player__play-btn:hover {
@@ -241,9 +237,6 @@
 
 .vinyl-player__play-btn:active {
   transform: scale(0.95);
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.3),
-    inset 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 .vinyl-player__play-btn.is-playing {
@@ -254,17 +247,14 @@
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .vinyl-player {
-    width: clamp(280px, 80vw, 360px);
-    height: 100px;
+    width: min(350px, 88vw);
+    height: 102px;
     padding: 10px 14px;
     gap: 10px;
+    transform: rotate(0deg);
   }
 
-  .vinyl-player__disc-wrap {
-    width: 72px;
-    height: 72px;
-  }
-
+  .vinyl-player__disc-wrap,
   .vinyl-disc {
     width: 72px;
     height: 72px;
@@ -278,18 +268,13 @@
 
 @media (max-width: 480px) {
   .vinyl-player {
-    width: clamp(240px, 75vw, 310px);
+    width: min(310px, 90vw);
     height: 88px;
-    padding: 8px 10px;
+    padding: 8px 12px;
     gap: 8px;
-    transform: rotate(0deg);
   }
 
-  .vinyl-player__disc-wrap {
-    width: 60px;
-    height: 60px;
-  }
-
+  .vinyl-player__disc-wrap,
   .vinyl-disc {
     width: 60px;
     height: 60px;
@@ -301,11 +286,11 @@
   }
 
   .vinyl-player__title {
-    font-size: 9px;
+    font-size: 9.5px;
   }
 
   .vinyl-player__time {
-    font-size: 8px;
+    font-size: 8.5px;
   }
 
   .vinyl-player__play-btn {
@@ -316,23 +301,5 @@
   .vinyl-player__slider-thumb {
     width: 14px;
     height: 14px;
-  }
-}
-
-@media (max-width: 360px) {
-  .vinyl-player {
-    width: clamp(220px, 72vw, 280px);
-    height: 80px;
-    padding: 6px 8px;
-  }
-
-  .vinyl-player__disc-wrap {
-    width: 52px;
-    height: 52px;
-  }
-
-  .vinyl-disc {
-    width: 52px;
-    height: 52px;
   }
 }
