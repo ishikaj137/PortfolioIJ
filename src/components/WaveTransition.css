@@ -1,24 +1,21 @@
 /* ═══════════════════════════════════════════════════════════
-   WaveTransition — Organic Cloud Wave & Painterly Cloud Doodles
-   Day mode: warm cream clouds & chalky wisps.
-   Night mode: deep twilight dark clouds & subtle moonlit wisps.
+   WaveTransition — Organic Cloud Wave (Day White ⇄ Night Dark)
    ═══════════════════════════════════════════════════════════ */
 
 .wave-transition {
   position: relative;
   width: 100%;
-  height: clamp(128px, 17vh, 210px);
-  margin-top: clamp(-185px, -15vh, -108px);
+  height: clamp(148px, 20vh, 235px);
+  margin-top: clamp(-215px, -18vh, -130px);
   margin-bottom: -2px;
   z-index: 15;
   pointer-events: none;
   background: transparent;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .wave-transition__back,
-.wave-transition__main,
-.wave-transition__doodles {
+.wave-transition__main {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -31,16 +28,8 @@
   filter: drop-shadow(0 -6px 14px rgba(18, 48, 88, 0.08));
 }
 
-.wave-transition__doodles {
-  top: -18px;
-  height: calc(100% + 18px);
-  z-index: 16;
-  overflow: visible;
-}
-
-/* ── Day mode fills ── */
 .wave-transition__back-path {
-  fill: rgba(255, 253, 248, 0.32);
+  fill: rgba(255, 253, 248, 0.34);
   transition: fill 0.75s var(--ease-out);
 }
 
@@ -49,31 +38,13 @@
   transition: fill 0.75s var(--ease-out);
 }
 
-.wave-transition__puff {
-  fill: rgba(255, 251, 243, 0.88);
-  transition: fill 0.75s var(--ease-out);
-}
-
-.wave-transition__wisp {
-  fill: rgba(255, 252, 246, 0.82);
-  transition: fill 0.75s var(--ease-out);
-}
-
-/* ── Night mode: low white clouds & doodles transform into dark twilight clouds ── */
+/* Night mode: low white clouds transform into deep dark clouds */
 [data-theme="night"] .wave-transition__back-path {
-  fill: rgba(26, 36, 62, 0.54);
+  fill: rgba(26, 36, 62, 0.56);
 }
 
 [data-theme="night"] .wave-transition__main-path {
   fill: rgba(11, 16, 30, 0.76);
-}
-
-[data-theme="night"] .wave-transition__puff {
-  fill: rgba(20, 29, 52, 0.86);
-}
-
-[data-theme="night"] .wave-transition__wisp {
-  fill: rgba(168, 192, 232, 0.24);
 }
 
 [data-theme="night"] .wave-transition__main {
@@ -82,20 +53,14 @@
 
 @media (max-width: 768px) {
   .wave-transition {
-    height: 108px;
-    margin-top: -84px;
-  }
-
-  .wave-transition__doodles {
-    top: -10px;
-    height: calc(100% + 10px);
-    opacity: 0.85;
+    height: 116px;
+    margin-top: -92px;
   }
 }
 
 @media (max-width: 480px) {
   .wave-transition {
-    height: 88px;
-    margin-top: -66px;
+    height: 96px;
+    margin-top: -76px;
   }
 }
