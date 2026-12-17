@@ -1,7 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    PaperPlane — Minimal Illustrated Scroll-Following Origami Plane
-   Rests gracefully near the header; dashed trail appears ONLY
-   while actively gliding along the wavy path.
+   GPU-composited translate3d flight + flow-only dashed wake.
    ═══════════════════════════════════════════════════════════ */
 
 .paper-plane-layer {
@@ -21,11 +20,34 @@
   overflow: visible;
 }
 
+/* ── GPU-composited plane wrapper centered on its (x, y) flight point ── */
+.paper-plane-craft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52px;
+  height: 36px;
+  margin-left: -26px;
+  margin-top: -18px;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.paper-plane-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(27, 42, 68, 0.16));
+}
+
 /* ── Flowing dashed trail: hidden at rest, smoothly visible while flowing ── */
 .paper-plane-trail {
   stroke: #8C8170;
   opacity: 0;
-  transition: opacity 0.55s var(--ease-out), stroke 0.45s var(--ease-out);
+  will-change: opacity;
+  transition: opacity 0.6s var(--ease-out), stroke 0.45s var(--ease-out);
 }
 
 .paper-plane-layer.is-flowing .paper-plane-trail {
@@ -57,7 +79,7 @@
   opacity: 0.8;
 }
 
-/* ── Soft, painterly origami paper plane styling (no harsh cursor outline) ── */
+/* ── Soft, painterly origami paper plane styling ── */
 .paper-plane__near-wing {
   fill: #FFFDF8;
   stroke: rgba(74, 67, 58, 0.35);
@@ -84,15 +106,18 @@
 
 /* Gentle floating motion while resting near the header */
 .paper-plane-bob {
+  width: 100%;
+  height: 100%;
   animation: plane-gentle-bob 3.2s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes plane-gentle-bob {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translateY(-3px);
+    transform: translate3d(0, -3.5px, 0);
   }
 }
 
@@ -107,8 +132,14 @@
     opacity: 0.88;
   }
 
+  .paper-plane-craft {
+    width: 44px;
+    height: 30px;
+    margin-left: -22px;
+    margin-top: -15px;
+  }
+
   .paper-plane-bob {
-    transform: scale(0.84);
     animation: none;
   }
 }

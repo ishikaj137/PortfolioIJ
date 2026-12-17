@@ -6,8 +6,11 @@ import Expertise from './components/Expertise';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import PaperPlane from './components/PaperPlane';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 
 export default function App() {
+  useSmoothScroll();
+
   return (
     <div style={{ position: 'relative' }}>
       <Nav />

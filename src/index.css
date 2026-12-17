@@ -79,6 +79,11 @@ html {
   overflow-x: clip;
 }
 
+/* Disable CSS smooth-scroll when JS inertial smooth scroll is active to avoid fighting */
+html.has-smooth-scroll {
+  scroll-behavior: auto;
+}
+
 body {
   font-family: var(--font-body);
   font-size: var(--fs-body);

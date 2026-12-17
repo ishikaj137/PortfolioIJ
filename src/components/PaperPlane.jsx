@@ -32,7 +32,7 @@ function pointsToSmoothPath(pts) {
  */
 function buildWavyFlightPath(w, h) {
   const isMobile = w < 768;
-  const startY = isMobile ? 88 : 112; // Resting right near the header
+  const startY = isMobile ? 88 : 112;
   const endY = Math.max(startY + 500, h - 140);
   const span = endY - startY;
 
@@ -41,13 +41,9 @@ function buildWavyFlightPath(w, h) {
     ? Math.min(w * 0.34, 150)
     : Math.min(w * 0.36, 440);
 
-  // Rhythmic, smooth S-wave frequency (~820px per full wave cycle)
   const waveLength = isMobile ? 640 : 820;
-  const stepY = 72;
-  const steps = Math.max(12, Math.ceil(span / stepY));
-
-  // Start phase at ~0.62 * PI so at rest near the header the plane sits
-  // gracefully to the right of the nav capsule and glides down-left into its first wave
+  const stepY = 64;
+  const steps = Math.max(14, Math.ceil(span / stepY));
   const startPhase = Math.PI * 0.62;
 
   const pts = [];
@@ -63,7 +59,7 @@ function buildWavyFlightPath(w, h) {
 
 /** Shortest-angle interpolation in degrees so rotation never snaps across ±180° */
 function lerpAngle(current, target, factor) {
-  let diff = ((target - current + 540) % 360) - 180;
+  const diff = ((target - current + 540) % 360) - 180;
   return current + diff * factor;
 }
 
@@ -74,14 +70,16 @@ export default function PaperPlane() {
 
   const pathRef = useRef(null);
   const maskPathRef = useRef(null);
-  const planeRef = useRef(null);
+  const planeWrapRef = useRef(null);
   const restTimerRef = useRef(null);
   const stateRef = useRef({
     current: 0,
     target: 0,
     angle: null,
     rafId: null,
+    lastTime: 0,
     totalLen: 0,
+    contactTop: Infinity,
   });
 
   // Measure document dimensions and rebuild responsive wavy path
@@ -92,6 +90,11 @@ export default function PaperPlane() {
         document.body.scrollHeight,
         document.documentElement.scrollHeight
       );
+      const contactEl = document.getElementById('contact');
+      stateRef.current.contactTop = contactEl
+        ? contactEl.getBoundingClientRect().top + window.scrollY
+        : Infinity;
+
       if (w > 0 && h > 0) {
         setDims({ width: w, height: h, d: buildWavyFlightPath(w, h) });
       }
@@ -114,11 +117,11 @@ export default function PaperPlane() {
     };
   }, []);
 
-  // Animate plane & flowing dashed wake smoothly on scroll
+  // Frame-rate independent silky GPU-accelerated flight + flowing dashed wake
   useEffect(() => {
     const pathEl = pathRef.current;
     const maskEl = maskPathRef.current;
-    const planeEl = planeRef.current;
+    const planeEl = planeWrapRef.current;
     if (!pathEl || !maskEl || !planeEl || !dims.d) return;
 
     const totalLen = pathEl.getTotalLength();
@@ -138,23 +141,28 @@ export default function PaperPlane() {
       return Math.min(1, Math.max(0, window.scrollY / maxScroll));
     };
 
-    const renderAt = (progress, snapAngle = false) => {
+    const renderAt = (progress, dt = 0.016, snapAngle = false) => {
       const len = totalLen * progress;
       const pt = pathEl.getPointAtLength(len);
 
-      const sampleDelta = 6;
+      const sampleDelta = 8;
       const p1 = pathEl.getPointAtLength(Math.max(0, len - sampleDelta));
       const p2 = pathEl.getPointAtLength(Math.min(totalLen, len + sampleDelta));
       const targetAngle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
 
+      // Frame-rate independent smooth banking rotation
+      const angleEase = 1 - Math.exp(-10 * dt);
       if (snapAngle || stateRef.current.angle === null) {
         stateRef.current.angle = targetAngle;
       } else {
-        stateRef.current.angle = lerpAngle(stateRef.current.angle, targetAngle, 0.14);
+        stateRef.current.angle = lerpAngle(stateRef.current.angle, targetAngle, angleEase);
       }
 
-      // Flowing dashed wake: only reveal a graceful ~320px ribbon behind the plane's tail
-      const tailEnd = Math.max(0, len - 22);
+      // GPU-composited translate3d + rotate on the HTML wrapper (zero SVG repaint jitter)
+      planeEl.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0) rotate(${stateRef.current.angle.toFixed(2)}deg)`;
+
+      // Flowing dashed wake: reveal a graceful ~340px ribbon directly behind the tail
+      const tailEnd = Math.max(0, len - 24);
       const wakeLength = 340;
       const wakeStart = Math.max(0, tailEnd - wakeLength);
       const visibleLen = Math.max(0, tailEnd - wakeStart);
@@ -167,21 +175,11 @@ export default function PaperPlane() {
         maskEl.style.strokeDasharray = `0 ${wakeStart.toFixed(1)} ${visibleLen.toFixed(1)} ${totalLen.toFixed(1)}`;
       }
 
-      planeEl.setAttribute(
-        'transform',
-        `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${stateRef.current.angle.toFixed(1)})`
-      );
-
-      // Adapt trail color to background zone
+      // Adapt trail color smoothly to current background zone
       const heroEnd = window.innerHeight * 0.85;
-      const contactEl = document.getElementById('contact');
-      const contactTop = contactEl
-        ? contactEl.getBoundingClientRect().top + window.scrollY
-        : Infinity;
-
       if (pt.y < heroEnd) {
         setZone((prev) => (prev === 'sky' ? prev : 'sky'));
-      } else if (pt.y >= contactTop - 20) {
+      } else if (pt.y >= stateRef.current.contactTop - 20) {
         setZone((prev) => (prev === 'dark' ? prev : 'dark'));
       } else {
         setZone((prev) => (prev === 'cream' ? prev : 'cream'));
@@ -193,36 +191,43 @@ export default function PaperPlane() {
     stateRef.current.current = initial;
     stateRef.current.target = initial;
     stateRef.current.angle = null;
-    renderAt(initial, true);
+    stateRef.current.lastTime = 0;
+    renderAt(initial, 0.016, true);
 
     const scheduleRest = () => {
       if (restTimerRef.current) clearTimeout(restTimerRef.current);
       restTimerRef.current = setTimeout(() => {
         setIsFlowing(false);
-      }, 420);
+      }, 480);
     };
 
-    const tick = () => {
+    const tick = (now) => {
       const s = stateRef.current;
+      if (!s.lastTime) s.lastTime = now;
+      const dt = Math.min((now - s.lastTime) / 1000, 0.05);
+      s.lastTime = now;
+
       const diff = s.target - s.current;
 
-      if (prefersReduced || Math.abs(diff) < 0.00025) {
+      if (prefersReduced || Math.abs(diff) < 0.00018) {
         s.current = s.target;
-        renderAt(s.current);
+        renderAt(s.current, dt);
         s.rafId = null;
+        s.lastTime = 0;
         scheduleRest();
         return;
       }
 
-      // Silky fluid glide
-      s.current += diff * 0.075;
-      renderAt(s.current);
+      // Silky frame-rate independent exponential glide
+      const posEase = 1 - Math.exp(-5.2 * dt);
+      s.current += diff * posEase;
+      renderAt(s.current, dt);
       s.rafId = requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
       const nextTarget = computeTarget();
-      const moved = Math.abs(nextTarget - stateRef.current.target) > 0.0001;
+      const moved = Math.abs(nextTarget - stateRef.current.target) > 0.00008;
       stateRef.current.target = nextTarget;
 
       if (moved && window.scrollY > 4) {
@@ -233,6 +238,7 @@ export default function PaperPlane() {
       }
 
       if (!stateRef.current.rafId) {
+        stateRef.current.lastTime = 0;
         stateRef.current.rafId = requestAnimationFrame(tick);
       }
     };
@@ -256,6 +262,7 @@ export default function PaperPlane() {
       style={{ height: `${dims.height}px` }}
       aria-hidden="true"
     >
+      {/* Flowing dashed trail SVG */}
       <svg
         className="paper-plane-svg"
         width={dims.width}
@@ -265,7 +272,6 @@ export default function PaperPlane() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          {/* Trailing window mask — keeps dashes anchored in space behind the plane */}
           <mask id="paper-plane-trail-mask" maskUnits="userSpaceOnUse">
             <path
               ref={maskPathRef}
@@ -276,16 +282,6 @@ export default function PaperPlane() {
               fill="none"
             />
           </mask>
-
-          <filter id="paper-plane-shadow" x="-45%" y="-45%" width="190%" height="190%">
-            <feDropShadow
-              dx="0"
-              dy="4"
-              stdDeviation="3"
-              floodColor="#1B2A44"
-              floodOpacity="0.16"
-            />
-          </filter>
         </defs>
 
         {/* Hidden geometry path */}
@@ -301,11 +297,20 @@ export default function PaperPlane() {
           fill="none"
           mask="url(#paper-plane-trail-mask)"
         />
+      </svg>
 
-        {/* Classic 3/4 Folded Origami Paper Airplane (pointing along +X) */}
-        <g ref={planeRef} className="paper-plane-craft" filter="url(#paper-plane-shadow)">
-          <g className="paper-plane-bob">
-            {/* Far upper wing (slightly tilted in 3D perspective) */}
+      {/* GPU-composited Origami Paper Airplane (moves via translate3d for 120fps smoothness) */}
+      <div ref={planeWrapRef} className="paper-plane-craft">
+        <div className="paper-plane-bob">
+          <svg
+            className="paper-plane-icon"
+            width="52"
+            height="36"
+            viewBox="-24 -17 50 34"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Far upper wing */}
             <path
               d="M 22 0 L -19 -13.5 L -11.5 -1.5 Z"
               className="paper-plane__far-wing"
@@ -323,7 +328,7 @@ export default function PaperPlane() {
               strokeLinecap="round"
             />
 
-            {/* Lower tucked belly keel (gives authentic paper-plane depth) */}
+            {/* Lower tucked belly keel */}
             <path
               d="M -11.5 -1.5 L -13.5 6.8 L -7.8 3.2 Z"
               className="paper-plane__keel"
@@ -340,16 +345,16 @@ export default function PaperPlane() {
               strokeLinecap="round"
             />
 
-            {/* Delicate warm paper ridge highlight along the spine */}
+            {/* Delicate paper ridge highlight */}
             <path
               d="M 21 0 L -11.5 -1.5"
               className="paper-plane__spine"
               strokeWidth="0.85"
               strokeLinecap="round"
             />
-          </g>
-        </g>
-      </svg>
+          </svg>
+        </div>
+      </div>
     </div>
   );
 }
