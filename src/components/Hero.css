@@ -244,11 +244,11 @@
   padding:
     clamp(96px, 13vh, 136px)
     clamp(24px, 5vw, 64px)
-    clamp(120px, 17vh, 180px);
+    clamp(140px, 20vh, 210px);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(28px, 4vw, 64px);
+  gap: clamp(20px, 3vw, 48px);
 }
 
 /* ── Left column: Eyebrow + Headline ── */
@@ -344,13 +344,14 @@
   text-shadow: 0 6px 22px rgba(249, 211, 66, 0.32);
 }
 
-/* ── Right column: Vinyl Music Player + Anchored Doodles ── */
+/* ── Right column: Vinyl Music Player + Anchored Doodles (balanced toward center) ── */
 .hero__stage {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
-  padding-top: clamp(24px, 8vh, 88px);
+  padding-top: clamp(32px, 8vh, 88px);
+  padding-left: clamp(0px, 2.5vw, 36px);
 }
 
 .hero-object--player {
@@ -474,6 +475,7 @@
   .hero__stage {
     align-items: center;
     padding-top: 12px;
+    padding-left: 0;
   }
 
   .doodle-tune-in {
