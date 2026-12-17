@@ -5,8 +5,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 .hero {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
@@ -15,12 +14,12 @@
   overflow: hidden;
   z-index: 1;
 
-  background: radial-gradient(
-    ellipse 130% 110% at 65% 20%,
-    #6EA8DD 0%,
-    #5596D4 28%,
-    #4488D0 55%,
-    #3578C5 100%
+  /* Subtle airy atmospheric tint over fixed day.jpg so cream text stays crisp */
+  background: linear-gradient(
+    180deg,
+    rgba(28, 76, 122, 0.28) 0%,
+    rgba(34, 88, 136, 0.2) 60%,
+    rgba(34, 88, 136, 0.06) 100%
   );
 }
 

@@ -6,7 +6,7 @@
 .work {
   position: relative;
   z-index: 10;
-  background: var(--cream);
+  background: rgba(255, 253, 248, 0.46);
   padding: clamp(56px, 7vw, 96px) 0 clamp(48px, 6vw, 80px);
 }
 
@@ -85,8 +85,10 @@
   width: 100%;
   border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(145deg, #EFEBE2 0%, #E6E0D4 100%);
-  border: 1px solid var(--border);
+  background: rgba(255, 253, 248, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
   margin-bottom: clamp(32px, 4vw, 48px);
   position: relative;
   padding: clamp(24px, 4vw, 48px);

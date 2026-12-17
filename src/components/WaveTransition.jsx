@@ -17,12 +17,12 @@ export default function WaveTransition() {
       >
         <path
           d="M0,115 C180,55 360,125 560,85 C760,45 940,120 1140,75 C1280,45 1380,72 1440,86 L1440,220 L0,220 Z"
-          fill="#EDE9E0"
-          opacity="0.72"
+          fill="#FFFDF8"
+          opacity="0.32"
         />
       </svg>
 
-      {/* Primary cream paper wave */}
+      {/* Primary translucent cream paper wave */}
       <svg
         className="wave-transition__main"
         viewBox="0 0 1440 240"
@@ -31,7 +31,7 @@ export default function WaveTransition() {
       >
         <path
           d="M-10,125 C150,70 310,115 490,95 C670,75 810,135 1000,90 C1180,48 1320,88 1450,74 L1450,240 L-10,240 Z"
-          fill="#F7F4EE"
+          fill="rgba(255, 253, 248, 0.46)"
         />
       </svg>
     </div>

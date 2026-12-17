@@ -89,8 +89,20 @@ body {
   font-size: var(--fs-body);
   line-height: 1.7;
   color: var(--text-dark);
-  background-color: var(--cream);
+  background-color: #B8DCE6;
   overflow-x: clip;
+  position: relative;
+}
+
+/* Fixed GPU-composited daytime sky background across the entire site */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/day.jpg') center center / cover no-repeat;
+  transform: translateZ(0);
+  pointer-events: none;
 }
 
 img { display: block; max-width: 100%; height: auto; }
