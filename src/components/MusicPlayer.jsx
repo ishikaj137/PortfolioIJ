@@ -2,41 +2,40 @@ import { useState, useEffect, useRef } from 'react';
 import './MusicPlayer.css';
 
 /**
- * RetroMusicPlayer — A tactile, vintage-inspired floating audio player.
- * Features:
- * - Dual spinning tape reels (animated when playing)
- * - Play / Pause toggle with real audio playback
- * - Built-in Web Audio API soothing lo-fi synthesizer (zero external dependencies, always plays!)
- * - Support for configurable HTML5 audio file via `audioSrc` prop
- * - Scrubbable / clickable progress bar
- * - Track title, artist, elapsed / total duration display
- * - Tactile buttons, volume toggle, animated equalizer bars, and screw accents
+ * Dual-Vinyl Pill Audio Player — adapts automatically to Day & Night themes.
+ * - Plays real HTML5 MP3 via `audioSrc` (falls back to built-in Web Audio lo-fi synth if file is missing)
+ * - Smoothly switches tracks when theme changes
+ * - Scrubbable progress bar + dual spinning vinyl discs
  */
 export default function MusicPlayer({
   audioSrc,
   title = 'Love nwantiti',
   artist = 'Ishika Jain',
-  initialDuration = 142, // 2:22 in seconds
+  theme = 'day',
+  initialDuration = 142,
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [usingSynth, setUsingSynth] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(initialDuration);
-  const [isMuted, setIsMuted] = useState(false);
 
   const audioRef = useRef(null);
   const synthRef = useRef(null);
   const timerRef = useRef(null);
   const progressBarRef = useRef(null);
+  const isPlayingRef = useRef(false);
+  const prevSrcRef = useRef(audioSrc);
 
-  // Format seconds to mm:ss
+  isPlayingRef.current = isPlaying;
+
   const formatTime = (secs) => {
-    const m = Math.floor(secs / 60);
-    const s = Math.floor(secs % 60);
+    const safe = Number.isFinite(secs) && secs >= 0 ? secs : 0;
+    const m = Math.floor(safe / 60);
+    const s = Math.floor(safe % 60);
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   };
 
   // ── Web Audio Lo-Fi Synthesizer Fallback ──
-  // Creates a warm, gentle 4-chord lo-fi ambient loop if no external audio file is supplied
   const startSynth = () => {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -45,23 +44,30 @@ export default function MusicPlayer({
       if (!synthRef.current) {
         const ctx = new AudioCtx();
         const masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(isMuted ? 0 : 0.28, ctx.currentTime);
+        masterGain.gain.setValueAtTime(0.24, ctx.currentTime);
 
-        // Low-pass filter for warm vintage tape sound
         const filter = ctx.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(780, ctx.currentTime);
+        filter.frequency.setValueAtTime(theme === 'night' ? 620 : 820, ctx.currentTime);
 
         masterGain.connect(filter);
         filter.connect(ctx.destination);
 
-        // Lo-Fi chords: Cmaj7 (C4, E4, G4, B4), Am7 (A3, C4, E4, G4), Dm7 (D4, F4, A4, C5), G7 (G3, B3, D4, F4)
-        const chords = [
-          [261.63, 329.63, 392.00, 493.88], // Cmaj7
-          [220.00, 261.63, 329.63, 392.00], // Am7
-          [293.66, 349.23, 440.00, 523.25], // Dm7
-          [196.00, 246.94, 293.66, 349.23], // G7
-        ];
+        // Warmer major chords for day, dreamy minor chords for night
+        const chords =
+          theme === 'night'
+            ? [
+                [220.0, 261.63, 329.63, 392.0], // Am7
+                [174.61, 220.0, 261.63, 329.63], // Fmaj7
+                [146.83, 220.0, 261.63, 329.63], // Dm9
+                [164.81, 196.0, 246.94, 293.66], // Em7
+              ]
+            : [
+                [261.63, 329.63, 392.0, 493.88], // Cmaj7
+                [220.0, 261.63, 329.63, 392.0], // Am7
+                [293.66, 349.23, 440.0, 523.25], // Dm7
+                [196.0, 246.94, 293.66, 349.23], // G7
+              ];
 
         let chordIndex = 0;
         let isRunning = true;
@@ -75,11 +81,9 @@ export default function MusicPlayer({
             const osc = ctx.createOscillator();
             const noteGain = ctx.createGain();
 
-            // Triangle wave has warm mellow harmonics
             osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
             osc.frequency.setValueAtTime(freq + (Math.random() * 0.4 - 0.2), ctx.currentTime);
 
-            // Soft envelope: attack -> gentle sustain -> slow decay
             noteGain.gain.setValueAtTime(0.001, ctx.currentTime);
             noteGain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.4);
             noteGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.4);
@@ -91,13 +95,12 @@ export default function MusicPlayer({
             osc.stop(ctx.currentTime + 3.5);
           });
 
-          // Soft sub bass note
           const bassOsc = ctx.createOscillator();
           const bassGain = ctx.createGain();
           bassOsc.type = 'sine';
           bassOsc.frequency.setValueAtTime(currentNotes[0] / 2, ctx.currentTime);
           bassGain.gain.setValueAtTime(0.001, ctx.currentTime);
-          bassGain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.3);
+          bassGain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + 0.3);
           bassGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.2);
           bassOsc.connect(bassGain);
           bassGain.connect(masterGain);
@@ -116,11 +119,13 @@ export default function MusicPlayer({
             isRunning = false;
             clearInterval(chordInterval);
             try {
-              masterGain.gain.linearRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+              masterGain.gain.linearRampToValueAtTime(0.001, ctx.currentTime + 0.25);
               setTimeout(() => {
-                try { ctx.close(); } catch { }
-              }, 350);
-            } catch { }
+                try {
+                  ctx.close();
+                } catch {}
+              }, 300);
+            } catch {}
             synthRef.current = null;
           },
         };
@@ -128,7 +133,7 @@ export default function MusicPlayer({
         synthRef.current.ctx.resume();
       }
     } catch {
-      // AudioContext fallback ignored
+      // Ignore AudioContext errors
     }
   };
 
@@ -138,52 +143,81 @@ export default function MusicPlayer({
     }
   };
 
-  // Toggle play/pause
+  // Switch audio seamlessly when Day / Night theme changes `audioSrc`
+  useEffect(() => {
+    if (prevSrcRef.current === audioSrc) return;
+    prevSrcRef.current = audioSrc;
+
+    const wasPlaying = isPlayingRef.current;
+    stopSynth();
+    setUsingSynth(false);
+    setCurrentTime(0);
+    setDuration(initialDuration);
+
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.load();
+
+      if (wasPlaying) {
+        audio
+          .play()
+          .then(() => {
+            setIsPlaying(true);
+            setUsingSynth(false);
+          })
+          .catch(() => {
+            // Fallback to synth if the theme's MP3 file hasn't been added yet
+            startSynth();
+            setUsingSynth(true);
+            setIsPlaying(true);
+          });
+      }
+    }
+  }, [audioSrc, initialDuration]);
+
+  // Toggle play / pause
   const togglePlay = () => {
     if (isPlaying) {
-      // Pause
-      if (audioRef.current && audioSrc) {
+      if (audioRef.current) {
         audioRef.current.pause();
-      } else {
-        stopSynth();
       }
+      stopSynth();
       setIsPlaying(false);
-      clearInterval(timerRef.current);
-    } else {
-      // Play
-      if (audioRef.current && audioSrc) {
-        audioRef.current.play().then(() => {
+      setUsingSynth(false);
+    } else if (audioRef.current && audioSrc) {
+      audioRef.current
+        .play()
+        .then(() => {
           setIsPlaying(true);
-        }).catch(() => {
-          // If external audio fails, fallback to synth
+          setUsingSynth(false);
+        })
+        .catch(() => {
           startSynth();
+          setUsingSynth(true);
           setIsPlaying(true);
         });
-      } else {
-        startSynth();
-        setIsPlaying(true);
-      }
+    } else {
+      startSynth();
+      setUsingSynth(true);
+      setIsPlaying(true);
     }
   };
 
-  // Progress timer
+  // Synth timer (only runs when using the fallback synth; real MP3 uses onTimeUpdate)
   useEffect(() => {
-    if (isPlaying) {
+    if (isPlaying && usingSynth) {
       timerRef.current = setInterval(() => {
-        setCurrentTime((prev) => {
-          if (prev >= duration) {
-            return 0; // loop
-          }
-          return prev + 1;
-        });
+        setCurrentTime((prev) => (prev >= duration ? 0 : prev + 1));
       }, 1000);
     } else {
       clearInterval(timerRef.current);
     }
     return () => clearInterval(timerRef.current);
-  }, [isPlaying, duration]);
+  }, [isPlaying, usingSynth, duration]);
 
-  // Clean up on unmount
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
       stopSynth();
@@ -191,7 +225,6 @@ export default function MusicPlayer({
     };
   }, []);
 
-  // Handle scrub on progress bar
   const handleSeek = (e) => {
     if (!progressBarRef.current) return;
     const rect = progressBarRef.current.getBoundingClientRect();
@@ -199,50 +232,43 @@ export default function MusicPlayer({
     const newProgress = clickX / rect.width;
     const newTime = Math.floor(newProgress * duration);
     setCurrentTime(newTime);
-    if (audioRef.current && audioSrc) {
+    if (audioRef.current && audioSrc && !usingSynth) {
       audioRef.current.currentTime = newTime;
     }
   };
 
-  // Toggle Mute
-  const toggleMute = () => {
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-    if (audioRef.current) {
-      audioRef.current.muted = nextMuted;
-    }
-    if (synthRef.current) {
-      synthRef.current.masterGain.gain.setValueAtTime(
-        nextMuted ? 0 : 0.28,
-        synthRef.current.ctx.currentTime
-      );
-    }
-  };
-
-  const progressPercent = Math.min(100, (currentTime / duration) * 100);
+  const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
     <div
-      className={`vinyl-player ${isPlaying ? 'is-playing' : ''}`}
-      aria-label="Interactive Vinyl Audio Player"
+      className={`vinyl-player${isPlaying ? ' is-playing' : ''}`}
+      aria-label={`Interactive Vinyl Audio Player — ${title} by ${artist}`}
     >
-      {/* Optional real HTML5 audio */}
       {audioSrc && (
         <audio
           ref={audioRef}
           src={audioSrc}
+          preload="metadata"
           onLoadedMetadata={() => {
-            if (audioRef.current?.duration) {
+            if (audioRef.current?.duration && Number.isFinite(audioRef.current.duration)) {
               setDuration(Math.floor(audioRef.current.duration));
             }
           }}
-          onEnded={() => setIsPlaying(false)}
+          onTimeUpdate={() => {
+            if (audioRef.current && !usingSynth) {
+              setCurrentTime(Math.floor(audioRef.current.currentTime));
+            }
+          }}
+          onEnded={() => {
+            setIsPlaying(false);
+            setCurrentTime(0);
+          }}
         />
       )}
 
       {/* ── Left Vinyl Turntable Disc ── */}
       <div className="vinyl-player__disc-wrap">
-        <div className={`vinyl-disc ${isPlaying ? 'is-spinning' : ''}`} aria-hidden="true">
+        <div className={`vinyl-disc${isPlaying ? ' is-spinning' : ''}`} aria-hidden="true">
           <div className="vinyl-disc__grooves" />
           <div className="vinyl-disc__sheen" />
           <div className="vinyl-disc__label">
@@ -253,19 +279,18 @@ export default function MusicPlayer({
 
       {/* ── Center Controls Area ── */}
       <div className="vinyl-player__center">
-        {/* Track Title (monospace) */}
         <p className="vinyl-player__title" title={title}>
-          {title || 'My design journey, rapped'}
+          {title}
         </p>
 
-        {/* Inset Slider Track */}
         <div
           ref={progressBarRef}
           className="vinyl-player__slider-track"
           onClick={handleSeek}
           role="slider"
+          aria-label="Audio progress"
           aria-valuenow={currentTime}
-          aria-valuemin="0"
+          aria-valuemin={0}
           aria-valuemax={duration}
           tabIndex={0}
         >
@@ -273,22 +298,20 @@ export default function MusicPlayer({
             className="vinyl-player__slider-fill"
             style={{ width: `${progressPercent}%` }}
           />
-          {/* 3D Pebble Thumb */}
           <div
             className="vinyl-player__slider-thumb"
             style={{ left: `${progressPercent}%` }}
           />
         </div>
 
-        {/* Time Row */}
         <div className="vinyl-player__time-row" aria-hidden="true">
           <span className="vinyl-player__time">{formatTime(currentTime)}</span>
           <span className="vinyl-player__time">{formatTime(duration)}</span>
         </div>
 
-        {/* Center Circular Play/Pause Button — ONLY play pause */}
         <button
-          className={`vinyl-player__play-btn ${isPlaying ? 'is-playing' : ''}`}
+          type="button"
+          className={`vinyl-player__play-btn${isPlaying ? ' is-playing' : ''}`}
           onClick={togglePlay}
           title={isPlaying ? 'Pause' : 'Play'}
           aria-label={isPlaying ? 'Pause' : 'Play'}
@@ -308,7 +331,7 @@ export default function MusicPlayer({
 
       {/* ── Right Vinyl Turntable Disc ── */}
       <div className="vinyl-player__disc-wrap">
-        <div className={`vinyl-disc ${isPlaying ? 'is-spinning' : ''}`} aria-hidden="true">
+        <div className={`vinyl-disc${isPlaying ? ' is-spinning' : ''}`} aria-hidden="true">
           <div className="vinyl-disc__grooves" />
           <div className="vinyl-disc__sheen" />
           <div className="vinyl-disc__label">

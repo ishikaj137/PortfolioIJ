@@ -5,40 +5,40 @@
 
 :root {
   /* ── Sky palette ── */
-  --sky-deep:     #3578C5;
-  --sky-mid:      #5596D4;
-  --sky-light:    #89B4E8;
-  --sky-pale:     #B8D4F0;
+  --sky-deep: #3578C5;
+  --sky-mid: #5596D4;
+  --sky-light: #89B4E8;
+  --sky-pale: #B8D4F0;
 
   /* ── Warm palette ── */
-  --cream:        #F7F4EE;
-  --cream-dark:   #EDE9E0;
-  --off-white:    #FDFBF7;
+  --cream: #F7F4EE;
+  --cream-dark: #EDE9E0;
+  --off-white: #FDFBF7;
 
   /* ── Accents ── */
-  --yellow:       #F9D342;
+  --yellow: #F9D342;
   --yellow-light: #FCEAA0;
   --yellow-muted: #F5E6A3;
-  --amber:        #C58B12;
-  --coral:        #EE6C4D;
-  --coral-muted:  #E8A090;
-  --olive:        #2D5016;
+  --amber: #C58B12;
+  --coral: #EE6C4D;
+  --coral-muted: #E8A090;
+  --olive: #2D5016;
 
   /* ── Text ── */
-  --text-dark:    #1A1A1A;
-  --text-mid:     #4A4A4A;
-  --text-light:   #76726B;
-  --text-cream:   #FFF9E9;
+  --text-dark: #1A1A1A;
+  --text-mid: #4A4A4A;
+  --text-light: #76726B;
+  --text-cream: #FFF9E9;
 
   /* ── Borders ── */
-  --border:       #E3DFD6;
-  --border-dark:  #CCC7BC;
+  --border: #E3DFD6;
+  --border-dark: #CCC7BC;
 
   /* ── Typography ── */
   --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
-  --font-script:  'Caveat', 'Segoe Print', cursive;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-script: 'Caveat', 'Segoe Print', cursive;
 
   --fs-hero:      clamp(58px, min(9.2vw, 13.8vh), 152px);
   --fs-section:   clamp(36px, 5vw, 72px);
@@ -50,38 +50,40 @@
 
   /* ── Spacing ── */
   --space-section: clamp(72px, 9vw, 136px);
-  --space-lg:      64px;
-  --space-md:      40px;
-  --space-sm:      24px;
-  --space-xs:      12px;
+  --space-lg: 64px;
+  --space-md: 40px;
+  --space-sm: 24px;
+  --space-xs: 12px;
 
-  --container:      1160px;
+  --container: 1160px;
   --container-wide: 1280px;
 
   /* ── Transitions ── */
-  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration:    0.5s;
+  --duration: 0.5s;
 }
 
 /* ═══ Night / Dark Mode Tokens ═══ */
 [data-theme="night"] {
-  --cream:        #0B101E;
-  --cream-dark:   #131B2F;
-  --off-white:    rgba(19, 27, 47, 0.78);
+  --cream: #0B101E;
+  --cream-dark: #131B2F;
+  --off-white: rgba(19, 27, 47, 0.78);
 
-  --text-dark:    #F2F5FC;
-  --text-mid:     #B8C3D9;
-  --text-light:   #8693B0;
-  --text-cream:   #F8FAFF;
+  --text-dark: #F2F5FC;
+  --text-mid: #B8C3D9;
+  --text-light: #8693B0;
+  --text-cream: #F8FAFF;
 
-  --border:       rgba(255, 255, 255, 0.12);
-  --border-dark:  rgba(255, 255, 255, 0.24);
-  --amber:        #F9D342;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.24);
+  --amber: #F9D342;
 }
 
 /* ── Reset ── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -148,11 +150,39 @@ body::after {
   opacity: 1;
 }
 
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-button { border: none; background: none; cursor: pointer; font: inherit; color: inherit; }
-ul, ol { list-style: none; }
-h1, h2, h3, h4, h5, h6 { font-weight: 400; line-height: 1.1; }
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400;
+  line-height: 1.1;
+}
 
 a:focus-visible,
 button:focus-visible,
@@ -209,28 +239,63 @@ button:focus-visible,
   transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
   will-change: opacity, transform;
 }
+
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
-.reveal--d1 { transition-delay: 0.08s; }
-.reveal--d2 { transition-delay: 0.16s; }
-.reveal--d3 { transition-delay: 0.24s; }
-.reveal--d4 { transition-delay: 0.32s; }
+
+.reveal--d1 {
+  transition-delay: 0.08s;
+}
+
+.reveal--d2 {
+  transition-delay: 0.16s;
+}
+
+.reveal--d3 {
+  transition-delay: 0.24s;
+}
+
+.reveal--d4 {
+  transition-delay: 0.32s;
+}
 
 /* Stagger children */
-.stagger > * {
+.stagger>* {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
-.stagger.is-visible > * { opacity: 1; transform: none; }
-.stagger.is-visible > *:nth-child(1) { transition-delay: 0.04s; }
-.stagger.is-visible > *:nth-child(2) { transition-delay: 0.1s; }
-.stagger.is-visible > *:nth-child(3) { transition-delay: 0.16s; }
-.stagger.is-visible > *:nth-child(4) { transition-delay: 0.22s; }
-.stagger.is-visible > *:nth-child(5) { transition-delay: 0.28s; }
-.stagger.is-visible > *:nth-child(6) { transition-delay: 0.34s; }
+
+.stagger.is-visible>* {
+  opacity: 1;
+  transform: none;
+}
+
+.stagger.is-visible>*:nth-child(1) {
+  transition-delay: 0.04s;
+}
+
+.stagger.is-visible>*:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.stagger.is-visible>*:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.stagger.is-visible>*:nth-child(4) {
+  transition-delay: 0.22s;
+}
+
+.stagger.is-visible>*:nth-child(5) {
+  transition-delay: 0.28s;
+}
+
+.stagger.is-visible>*:nth-child(6) {
+  transition-delay: 0.34s;
+}
 
 /* ── Selection ── */
 ::selection {
@@ -243,8 +308,9 @@ button:focus-visible,
   html {
     scroll-behavior: auto;
   }
+
   .reveal,
-  .stagger > * {
+  .stagger>* {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

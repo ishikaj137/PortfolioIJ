@@ -15,7 +15,7 @@ function AnimatedLine({ text, className }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ theme = 'day' }) {
   const cloudsRef = useRef(null);
   const sunRef = useRef(null);
   const copyRef = useRef(null);
@@ -246,7 +246,7 @@ export default function Hero() {
           <div className="hero__eyebrow">
             <span className="hero__eyebrow-dot" aria-hidden="true" />
             <span>
-              HELLO, I&apos;M <span className="hero__name">ISHIKA JAIN</span> — AI ENGINEER
+              HELLO, I&apos;M <span className="hero__name">ISHIKA JAIN</span> - AI ENGINEER
             </span>
           </div>
 
@@ -258,7 +258,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__stage">
-          <HeroObjects />
+          <HeroObjects theme={theme} />
         </div>
       </div>
     </section>

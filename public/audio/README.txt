@@ -1,3 +1,7 @@
-Place your audio track here (e.g. track.mp3 or music.mp3).
-Then in src/components/HeroObjects.jsx, you can pass:
-audioSrc="/audio/track.mp3"
+Place your theme audio files in this folder (`public/audio/`):
+
+- `day.mp3`   -> Plays in Day (Light) Mode
+- `night.mp3` -> Plays in Night (Dark) Mode
+
+To change the displayed song names, edit `THEME_TRACKS` at the top of:
+`src/components/HeroObjects.jsx`
