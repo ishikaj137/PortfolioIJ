@@ -2,72 +2,89 @@ import { useEffect, useRef, useState } from 'react';
 import './PaperPlane.css';
 
 /**
- * Generates a graceful, hand-drawn flight path down the entire document
- * with gentle editorial curves and a playful little loop-de-loop.
+ * Converts a sequence of (x, y) points into a silky C1-continuous
+ * Catmull-Rom -> Cubic Bezier SVG path string.
  */
-function buildFlightPath(w, h) {
-  const isMobile = w < 768;
-  const leftEdge = isMobile ? Math.max(18, w * 0.06) : Math.max(36, Math.min(w * 0.065, 92));
-  const rightEdge = w - leftEdge;
-  const midX = w * 0.5;
+function pointsToSmoothPath(pts) {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
 
-  const startY = Math.min(window.innerHeight * 0.72, 620);
-  const endY = Math.max(startY + 400, h - 180);
-  const span = endY - startY;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
 
-  const y = (t) => Math.round(startY + span * t);
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
 
-  // Cute small loop-de-loop around ~44% down the page on desktop
-  const loopCx = rightEdge - (isMobile ? 26 : 58);
-  const loopCy = y(0.44);
-  const loopR = isMobile ? 22 : 38;
-
-  if (isMobile) {
-    // Simpler, ultra-clean edge-hugging flight on mobile so text stays uncluttered
-    return [
-      `M ${rightEdge - 12} ${y(0)}`,
-      `C ${rightEdge + 6} ${y(0.08)}, ${leftEdge + 10} ${y(0.16)}, ${leftEdge} ${y(0.24)}`,
-      `C ${leftEdge - 8} ${y(0.34)}, ${rightEdge + 4} ${y(0.42)}, ${rightEdge} ${y(0.52)}`,
-      `C ${rightEdge - 4} ${y(0.62)}, ${leftEdge + 8} ${y(0.72)}, ${leftEdge} ${y(0.82)}`,
-      `C ${leftEdge + 4} ${y(0.9)}, ${rightEdge - 24} ${y(0.95)}, ${rightEdge - 14} ${y(1)}`,
-    ].join(' ');
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
   }
 
-  return [
-    // Start gracefully below the vinyl player on the right
-    `M ${rightEdge - 30} ${y(0)}`,
-    // Swoop gently across toward the left margin above Featured Projects
-    `C ${rightEdge + 10} ${y(0.06)}, ${midX + w * 0.12} ${y(0.1)}, ${leftEdge + 18} ${y(0.16)}`,
-    // Glide down the left margin alongside Project 01
-    `C ${leftEdge - 24} ${y(0.22)}, ${leftEdge + 38} ${y(0.28)}, ${leftEdge + 12} ${y(0.33)}`,
-    // Drift smoothly across to the right margin into a cute loop-de-loop
-    `C ${leftEdge + 10} ${y(0.38)}, ${loopCx - loopR * 1.4} ${loopCy + loopR * 0.6}, ${loopCx + loopR} ${loopCy}`,
-    // The artistic little loop-de-loop
-    `C ${loopCx + loopR * 1.15} ${loopCy - loopR * 1.25}, ${loopCx - loopR * 1.1} ${loopCy - loopR * 1.15}, ${loopCx - loopR * 0.65} ${loopCy + loopR * 0.15}`,
-    `C ${loopCx - loopR * 0.25} ${loopCy + loopR * 1.2}, ${rightEdge + 12} ${y(0.52)}, ${rightEdge - 16} ${y(0.58)}`,
-    // Sweep smoothly toward the left side through Expertise & Experience
-    `C ${rightEdge - 36} ${y(0.65)}, ${leftEdge + 54} ${y(0.7)}, ${leftEdge + 14} ${y(0.77)}`,
-    // Gentle arc across to settle near Contact
-    `C ${leftEdge - 16} ${y(0.84)}, ${midX - w * 0.08} ${y(0.9)}, ${rightEdge - 64} ${y(0.95)}`,
-    `C ${rightEdge - 22} ${y(0.975)}, ${rightEdge - 18} ${y(0.99)}, ${rightEdge - 38} ${y(1)}`,
-  ].join(' ');
+  return d;
+}
+
+/**
+ * Generates a continuous, rhythmic wavy S-curve path from right near the
+ * header all the way down to the bottom of the page.
+ */
+function buildWavyFlightPath(w, h) {
+  const isMobile = w < 768;
+  const startY = isMobile ? 88 : 112; // Resting right near the header
+  const endY = Math.max(startY + 500, h - 140);
+  const span = endY - startY;
+
+  const centerX = w * 0.5;
+  const amplitude = isMobile
+    ? Math.min(w * 0.34, 150)
+    : Math.min(w * 0.36, 440);
+
+  // Rhythmic, smooth S-wave frequency (~820px per full wave cycle)
+  const waveLength = isMobile ? 640 : 820;
+  const stepY = 72;
+  const steps = Math.max(12, Math.ceil(span / stepY));
+
+  // Start phase at ~0.62 * PI so at rest near the header the plane sits
+  // gracefully to the right of the nav capsule and glides down-left into its first wave
+  const startPhase = Math.PI * 0.62;
+
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const y = startY + (span * i) / steps;
+    const theta = startPhase + ((y - startY) / waveLength) * Math.PI * 2;
+    const x = centerX + Math.sin(theta) * amplitude;
+    pts.push({ x, y });
+  }
+
+  return pointsToSmoothPath(pts);
+}
+
+/** Shortest-angle interpolation in degrees so rotation never snaps across ±180° */
+function lerpAngle(current, target, factor) {
+  let diff = ((target - current + 540) % 360) - 180;
+  return current + diff * factor;
 }
 
 export default function PaperPlane() {
   const [dims, setDims] = useState({ width: 0, height: 0, d: '' });
   const [zone, setZone] = useState('sky'); // 'sky' | 'cream' | 'dark'
+  const [isFlowing, setIsFlowing] = useState(false);
 
   const pathRef = useRef(null);
   const maskPathRef = useRef(null);
   const planeRef = useRef(null);
+  const restTimerRef = useRef(null);
   const stateRef = useRef({
-    current: 0.008,
-    target: 0.008,
+    current: 0,
+    target: 0,
+    angle: null,
     rafId: null,
     totalLen: 0,
   });
 
-  // Measure document dimensions and rebuild responsive path
+  // Measure document dimensions and rebuild responsive wavy path
   useEffect(() => {
     const updateDims = () => {
       const w = document.documentElement.clientWidth;
@@ -76,7 +93,7 @@ export default function PaperPlane() {
         document.documentElement.scrollHeight
       );
       if (w > 0 && h > 0) {
-        setDims({ width: w, height: h, d: buildFlightPath(w, h) });
+        setDims({ width: w, height: h, d: buildWavyFlightPath(w, h) });
       }
     };
 
@@ -97,7 +114,7 @@ export default function PaperPlane() {
     };
   }, []);
 
-  // Animate plane & dashed trail smoothly on scroll
+  // Animate plane & flowing dashed wake smoothly on scroll
   useEffect(() => {
     const pathEl = pathRef.current;
     const maskEl = maskPathRef.current;
@@ -108,7 +125,6 @@ export default function PaperPlane() {
     if (!totalLen) return;
 
     stateRef.current.totalLen = totalLen;
-    maskEl.style.strokeDasharray = `${totalLen}`;
 
     const prefersReduced =
       window.matchMedia &&
@@ -119,31 +135,44 @@ export default function PaperPlane() {
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      const raw = window.scrollY / maxScroll;
-      // Keep a tiny initial progress so the plane is visible at rest in the hero
-      return Math.min(1, Math.max(0.006, raw));
+      return Math.min(1, Math.max(0, window.scrollY / maxScroll));
     };
 
-    const renderAt = (progress) => {
+    const renderAt = (progress, snapAngle = false) => {
       const len = totalLen * progress;
       const pt = pathEl.getPointAtLength(len);
-      const lookAhead = Math.min(totalLen, len + 3);
-      const lookBehind = Math.max(0, len - 3);
-      const p1 = pathEl.getPointAtLength(lookBehind);
-      const p2 = pathEl.getPointAtLength(lookAhead);
-      const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
 
-      // Reveal dashed trail cleanly up to just behind the paper plane
-      const trailLen = Math.max(0, len - 14);
-      maskEl.style.strokeDashoffset = `${totalLen - trailLen}`;
+      const sampleDelta = 6;
+      const p1 = pathEl.getPointAtLength(Math.max(0, len - sampleDelta));
+      const p2 = pathEl.getPointAtLength(Math.min(totalLen, len + sampleDelta));
+      const targetAngle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
 
-      // Position and orient the paper plane along the tangent
+      if (snapAngle || stateRef.current.angle === null) {
+        stateRef.current.angle = targetAngle;
+      } else {
+        stateRef.current.angle = lerpAngle(stateRef.current.angle, targetAngle, 0.14);
+      }
+
+      // Flowing dashed wake: only reveal a graceful ~320px ribbon behind the plane's tail
+      const tailEnd = Math.max(0, len - 22);
+      const wakeLength = 340;
+      const wakeStart = Math.max(0, tailEnd - wakeLength);
+      const visibleLen = Math.max(0, tailEnd - wakeStart);
+
+      if (visibleLen <= 1) {
+        maskEl.style.strokeDasharray = `0 ${totalLen}`;
+      } else if (wakeStart <= 0.5) {
+        maskEl.style.strokeDasharray = `${visibleLen.toFixed(1)} ${totalLen.toFixed(1)}`;
+      } else {
+        maskEl.style.strokeDasharray = `0 ${wakeStart.toFixed(1)} ${visibleLen.toFixed(1)} ${totalLen.toFixed(1)}`;
+      }
+
       planeEl.setAttribute(
         'transform',
-        `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`
+        `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${stateRef.current.angle.toFixed(1)})`
       );
 
-      // Detect background zone for harmonious trail contrast
+      // Adapt trail color to background zone
       const heroEnd = window.innerHeight * 0.85;
       const contactEl = document.getElementById('contact');
       const contactTop = contactEl
@@ -159,31 +188,50 @@ export default function PaperPlane() {
       }
     };
 
-    // Initial placement
+    // Initial resting placement near the header (trail hidden at rest)
     const initial = computeTarget();
     stateRef.current.current = initial;
     stateRef.current.target = initial;
-    renderAt(initial);
+    stateRef.current.angle = null;
+    renderAt(initial, true);
+
+    const scheduleRest = () => {
+      if (restTimerRef.current) clearTimeout(restTimerRef.current);
+      restTimerRef.current = setTimeout(() => {
+        setIsFlowing(false);
+      }, 420);
+    };
 
     const tick = () => {
       const s = stateRef.current;
       const diff = s.target - s.current;
 
-      if (prefersReduced || Math.abs(diff) < 0.0003) {
+      if (prefersReduced || Math.abs(diff) < 0.00025) {
         s.current = s.target;
         renderAt(s.current);
         s.rafId = null;
+        scheduleRest();
         return;
       }
 
-      // Smooth inertial glide
-      s.current += diff * 0.1;
+      // Silky fluid glide
+      s.current += diff * 0.075;
       renderAt(s.current);
       s.rafId = requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
-      stateRef.current.target = computeTarget();
+      const nextTarget = computeTarget();
+      const moved = Math.abs(nextTarget - stateRef.current.target) > 0.0001;
+      stateRef.current.target = nextTarget;
+
+      if (moved && window.scrollY > 4) {
+        if (restTimerRef.current) clearTimeout(restTimerRef.current);
+        setIsFlowing(true);
+      } else if (window.scrollY <= 4) {
+        scheduleRest();
+      }
+
       if (!stateRef.current.rafId) {
         stateRef.current.rafId = requestAnimationFrame(tick);
       }
@@ -192,6 +240,7 @@ export default function PaperPlane() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      if (restTimerRef.current) clearTimeout(restTimerRef.current);
       if (stateRef.current.rafId) {
         cancelAnimationFrame(stateRef.current.rafId);
         stateRef.current.rafId = null;
@@ -203,7 +252,7 @@ export default function PaperPlane() {
 
   return (
     <div
-      className={`paper-plane-layer paper-plane-layer--${zone}`}
+      className={`paper-plane-layer paper-plane-layer--${zone}${isFlowing ? ' is-flowing' : ''}`}
       style={{ height: `${dims.height}px` }}
       aria-hidden="true"
     >
@@ -216,85 +265,86 @@ export default function PaperPlane() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          {/* Mask that reveals the anchored dashed line cleanly behind the plane */}
+          {/* Trailing window mask — keeps dashes anchored in space behind the plane */}
           <mask id="paper-plane-trail-mask" maskUnits="userSpaceOnUse">
             <path
               ref={maskPathRef}
               d={dims.d}
               stroke="#FFFFFF"
-              strokeWidth="6"
+              strokeWidth="8"
               strokeLinecap="round"
               fill="none"
             />
           </mask>
 
-          <filter id="paper-plane-shadow" x="-40%" y="-40%" width="180%" height="180%">
-            <feDropShadow dx="0" dy="3" stdDeviation="2.5" floodColor="#1A1A1A" floodOpacity="0.16" />
+          <filter id="paper-plane-shadow" x="-45%" y="-45%" width="190%" height="190%">
+            <feDropShadow
+              dx="0"
+              dy="4"
+              stdDeviation="3"
+              floodColor="#1B2A44"
+              floodOpacity="0.16"
+            />
           </filter>
         </defs>
 
-        {/* Hidden geometry path used for getPointAtLength */}
+        {/* Hidden geometry path */}
         <path ref={pathRef} d={dims.d} fill="none" stroke="none" />
 
-        {/* Soft faint guide trail (barely-there paper sketch feel) */}
-        <path
-          className="paper-plane-trail-ghost"
-          d={dims.d}
-          strokeDasharray="4 9"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          fill="none"
-        />
-
-        {/* Active drawn dashed trail behind the flying plane */}
+        {/* Flowing dashed trail — visible ONLY while actively flowing */}
         <path
           className="paper-plane-trail"
           d={dims.d}
           strokeDasharray="6 8"
-          strokeWidth="1.75"
+          strokeWidth="1.8"
           strokeLinecap="round"
           fill="none"
           mask="url(#paper-plane-trail-mask)"
         />
 
-        {/* Cute, minimal, hand-illustrated Origami Paper Plane */}
+        {/* Classic 3/4 Folded Origami Paper Airplane (pointing along +X) */}
         <g ref={planeRef} className="paper-plane-craft" filter="url(#paper-plane-shadow)">
           <g className="paper-plane-bob">
-            {/* Tiny playful sparkle dot trailing behind the tail */}
-            <circle cx="-21" cy="0" r="1.6" className="paper-plane-spark" />
-
-            {/* Lower wing */}
+            {/* Far upper wing (slightly tilted in 3D perspective) */}
             <path
-              d="M 16 0 L -13 11 L -7 2 Z"
-              className="paper-plane__wing-bottom"
-              strokeWidth="1.35"
+              d="M 22 0 L -19 -13.5 L -11.5 -1.5 Z"
+              className="paper-plane__far-wing"
+              strokeWidth="0.9"
               strokeLinejoin="round"
               strokeLinecap="round"
             />
 
-            {/* Inner shadowed origami crease */}
+            {/* Folded inner center valley shadow */}
             <path
-              d="M 16 0 L -7 2 L -10 7.5 L -3.5 3.5 Z"
-              className="paper-plane__fold"
-              strokeWidth="1.2"
+              d="M 22 0 L -11.5 -1.5 L -13.5 6.8 L -5 2.4 Z"
+              className="paper-plane__inner-fold"
+              strokeWidth="0.85"
               strokeLinejoin="round"
               strokeLinecap="round"
             />
 
-            {/* Main top wing */}
+            {/* Lower tucked belly keel (gives authentic paper-plane depth) */}
             <path
-              d="M 16 0 L -14 -10.5 L -7 2 Z"
-              className="paper-plane__wing-top"
-              strokeWidth="1.35"
+              d="M -11.5 -1.5 L -13.5 6.8 L -7.8 3.2 Z"
+              className="paper-plane__keel"
+              strokeWidth="0.8"
+              strokeLinejoin="round"
+            />
+
+            {/* Main sweeping foreground wing */}
+            <path
+              d="M 22 0 L -17 12 L -5 2.4 L -11.5 -1.5 Z"
+              className="paper-plane__near-wing"
+              strokeWidth="0.95"
               strokeLinejoin="round"
               strokeLinecap="round"
             />
 
-            {/* Delicate center fold highlight line */}
+            {/* Delicate warm paper ridge highlight along the spine */}
             <path
-              d="M 15.5 0 L -7 2"
-              className="paper-plane__crease-line"
-              strokeWidth="1.15"
+              d="M 21 0 L -11.5 -1.5"
+              className="paper-plane__spine"
+              strokeWidth="0.85"
               strokeLinecap="round"
             />
           </g>

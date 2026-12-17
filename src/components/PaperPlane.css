@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    PaperPlane — Minimal Illustrated Scroll-Following Origami Plane
-   Weaves organically down the page with an anchored dashed ink trail.
+   Rests gracefully near the header; dashed trail appears ONLY
+   while actively gliding along the wavy path.
    ═══════════════════════════════════════════════════════════ */
 
 .paper-plane-layer {
@@ -20,81 +21,70 @@
   overflow: visible;
 }
 
-/* ── Dashed trail styling (adapts harmoniously to sky / cream / dark zones) ── */
+/* ── Flowing dashed trail: hidden at rest, smoothly visible while flowing ── */
 .paper-plane-trail {
-  stroke: #9A8F7E;
+  stroke: #8C8170;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-out), stroke 0.45s var(--ease-out);
+}
+
+.paper-plane-layer.is-flowing .paper-plane-trail {
   opacity: 0.72;
-  transition: stroke 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
 }
 
-.paper-plane-trail-ghost {
-  stroke: #9A8F7E;
-  opacity: 0.14;
-  transition: stroke 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
-}
-
-/* Over blue sky hero */
+/* Zone-aware trail tint */
 .paper-plane-layer--sky .paper-plane-trail {
-  stroke: rgba(255, 249, 233, 0.85);
+  stroke: #FFF9E9;
+}
+
+.paper-plane-layer--sky.is-flowing .paper-plane-trail {
   opacity: 0.85;
 }
 
-.paper-plane-layer--sky .paper-plane-trail-ghost {
-  stroke: rgba(255, 249, 233, 0.22);
-  opacity: 0.2;
-}
-
-/* Over warm cream editorial sections */
 .paper-plane-layer--cream .paper-plane-trail {
-  stroke: #8C8170;
-  opacity: 0.68;
+  stroke: #8A7F6E;
 }
 
-.paper-plane-layer--cream .paper-plane-trail-ghost {
-  stroke: #8C8170;
-  opacity: 0.12;
+.paper-plane-layer--cream.is-flowing .paper-plane-trail {
+  opacity: 0.65;
 }
 
-/* Over dark charcoal Contact section */
 .paper-plane-layer--dark .paper-plane-trail {
-  stroke: rgba(249, 211, 66, 0.78);
-  opacity: 0.82;
+  stroke: #F9D342;
 }
 
-.paper-plane-layer--dark .paper-plane-trail-ghost {
-  stroke: rgba(247, 244, 238, 0.16);
-  opacity: 0.14;
+.paper-plane-layer--dark.is-flowing .paper-plane-trail {
+  opacity: 0.8;
 }
 
-/* ── Origami Paper Plane Fills & Strokes ── */
-.paper-plane__wing-top {
+/* ── Soft, painterly origami paper plane styling (no harsh cursor outline) ── */
+.paper-plane__near-wing {
   fill: #FFFDF8;
-  stroke: #2D2A26;
+  stroke: rgba(74, 67, 58, 0.35);
 }
 
-.paper-plane__wing-bottom {
-  fill: #F6EFE0;
-  stroke: #2D2A26;
+.paper-plane__far-wing {
+  fill: #F7F0E2;
+  stroke: rgba(74, 67, 58, 0.32);
 }
 
-.paper-plane__fold {
-  fill: #E3D6BC;
-  stroke: #2D2A26;
+.paper-plane__inner-fold {
+  fill: #DFD5C3;
+  stroke: rgba(74, 67, 58, 0.28);
 }
 
-.paper-plane__crease-line {
-  stroke: #2D2A26;
-  opacity: 0.75;
+.paper-plane__keel {
+  fill: #CBBFA9;
+  stroke: rgba(74, 67, 58, 0.28);
 }
 
-.paper-plane-spark {
-  fill: var(--yellow);
-  opacity: 0.9;
+.paper-plane__spine {
+  stroke: rgba(255, 255, 255, 0.9);
 }
 
-/* Subtle organic floating bob while resting or gliding */
+/* Gentle floating motion while resting near the header */
 .paper-plane-bob {
-  animation: plane-gentle-bob 2.8s ease-in-out infinite;
+  animation: plane-gentle-bob 3.2s ease-in-out infinite;
 }
 
 @keyframes plane-gentle-bob {
@@ -102,7 +92,7 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-2.5px);
+    transform: translateY(-3px);
   }
 }
 
@@ -112,10 +102,9 @@
   }
 }
 
-/* Slightly scaled & softer on compact mobile screens */
 @media (max-width: 768px) {
   .paper-plane-layer {
-    opacity: 0.82;
+    opacity: 0.88;
   }
 
   .paper-plane-bob {
