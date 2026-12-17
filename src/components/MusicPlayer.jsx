@@ -9,7 +9,7 @@ import './MusicPlayer.css';
  */
 export default function MusicPlayer({
   audioSrc,
-  title = 'Love nwantiti',
+  title = 'love nwantiti-CKay',
   artist = 'Ishika Jain',
   theme = 'day',
   initialDuration = 142,
@@ -57,17 +57,17 @@ export default function MusicPlayer({
         const chords =
           theme === 'night'
             ? [
-                [220.0, 261.63, 329.63, 392.0], // Am7
-                [174.61, 220.0, 261.63, 329.63], // Fmaj7
-                [146.83, 220.0, 261.63, 329.63], // Dm9
-                [164.81, 196.0, 246.94, 293.66], // Em7
-              ]
+              [220.0, 261.63, 329.63, 392.0], // Am7
+              [174.61, 220.0, 261.63, 329.63], // Fmaj7
+              [146.83, 220.0, 261.63, 329.63], // Dm9
+              [164.81, 196.0, 246.94, 293.66], // Em7
+            ]
             : [
-                [261.63, 329.63, 392.0, 493.88], // Cmaj7
-                [220.0, 261.63, 329.63, 392.0], // Am7
-                [293.66, 349.23, 440.0, 523.25], // Dm7
-                [196.0, 246.94, 293.66, 349.23], // G7
-              ];
+              [261.63, 329.63, 392.0, 493.88], // Cmaj7
+              [220.0, 261.63, 329.63, 392.0], // Am7
+              [293.66, 349.23, 440.0, 523.25], // Dm7
+              [196.0, 246.94, 293.66, 349.23], // G7
+            ];
 
         let chordIndex = 0;
         let isRunning = true;
@@ -123,9 +123,9 @@ export default function MusicPlayer({
               setTimeout(() => {
                 try {
                   ctx.close();
-                } catch {}
+                } catch { }
               }, 300);
-            } catch {}
+            } catch { }
             synthRef.current = null;
           },
         };

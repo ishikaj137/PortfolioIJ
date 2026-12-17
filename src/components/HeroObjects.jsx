@@ -14,7 +14,7 @@ const THEME_TRACKS = {
   },
   night: {
     audioSrc: '/audio/night.mp3',
-    title: 'Midnight Reverie',
+    title: 'Talking to the Moon',
     artist: 'Ishika Jain',
   },
 };
