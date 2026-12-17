@@ -7,10 +7,24 @@ const links = [
   { label: 'Experience', href: '#experience', id: 'experience' },
 ];
 
-export default function Nav() {
+function ThemeIcon({ isNight }) {
+  return isNight ? (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+    </svg>
+  ) : (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
+export default function Nav({ theme = 'day', onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isNight = theme === 'night';
 
   useEffect(() => {
     const onScroll = () => {
@@ -104,20 +118,41 @@ export default function Nav() {
         >
           <span aria-hidden="true">✉</span> Work with me
         </a>
+
+        <button
+          type="button"
+          className="nav-capsule__theme-btn"
+          onClick={onToggleTheme}
+          aria-label={isNight ? 'Switch to day mode' : 'Switch to night mode'}
+          title={isNight ? 'Switch to Day Mode' : 'Switch to Night Mode'}
+        >
+          <ThemeIcon isNight={isNight} />
+        </button>
       </nav>
 
-      {/* ── Mobile toggle ── */}
-      <button
-        type="button"
-        className={`nav-mobile-toggle${scrolled ? ' nav-mobile-toggle--scrolled' : ''}${mobileOpen ? ' nav-mobile-toggle--open' : ''}`}
-        onClick={() => setMobileOpen((open) => !open)}
-        aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        aria-expanded={mobileOpen}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
+      {/* ── Mobile top-right controls (theme toggle + hamburger) ── */}
+      <div className="nav-mobile-actions">
+        <button
+          type="button"
+          className={`nav-mobile-theme${scrolled ? ' nav-mobile-theme--scrolled' : ''}`}
+          onClick={onToggleTheme}
+          aria-label={isNight ? 'Switch to day mode' : 'Switch to night mode'}
+        >
+          <ThemeIcon isNight={isNight} />
+        </button>
+
+        <button
+          type="button"
+          className={`nav-mobile-toggle${scrolled ? ' nav-mobile-toggle--scrolled' : ''}${mobileOpen ? ' nav-mobile-toggle--open' : ''}`}
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
 
       {/* ── Full-screen mobile menu ── */}
       <div

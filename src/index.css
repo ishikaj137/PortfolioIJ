@@ -64,6 +64,22 @@
   --duration:    0.5s;
 }
 
+/* ═══ Night / Dark Mode Tokens ═══ */
+[data-theme="night"] {
+  --cream:        #0B101E;
+  --cream-dark:   #131B2F;
+  --off-white:    rgba(19, 27, 47, 0.78);
+
+  --text-dark:    #F2F5FC;
+  --text-mid:     #B8C3D9;
+  --text-light:   #8693B0;
+  --text-cream:   #F8FAFF;
+
+  --border:       rgba(255, 255, 255, 0.12);
+  --border-dark:  rgba(255, 255, 255, 0.24);
+  --amber:        #F9D342;
+}
+
 /* ── Reset ── */
 *, *::before, *::after {
   margin: 0;
@@ -92,17 +108,44 @@ body {
   background-color: #B8DCE6;
   overflow-x: clip;
   position: relative;
+  transition: color 0.6s var(--ease-out), background-color 0.7s var(--ease-out);
 }
 
-/* Fixed GPU-composited daytime sky background across the entire site */
-body::before {
+[data-theme="night"] body {
+  background-color: #070B16;
+}
+
+/* Fixed GPU-composited daytime sky background (crossfades smoothly with night.jpg) */
+body::before,
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url('/images/day.jpg') center center / cover no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
   transform: translateZ(0);
   pointer-events: none;
+  transition: opacity 0.85s var(--ease-out);
+}
+
+body::before {
+  background-image: url('/images/day.jpg');
+  opacity: 1;
+}
+
+body::after {
+  background-image: url('/images/night.jpg');
+  opacity: 0;
+}
+
+[data-theme="night"] body::before {
+  opacity: 0;
+}
+
+[data-theme="night"] body::after {
+  opacity: 1;
 }
 
 img { display: block; max-width: 100%; height: auto; }

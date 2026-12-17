@@ -1,7 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   WaveTransition — Organic Rising Paper-Wave Foreground
-   Seamless, distortion-free join between the sticky sky hero
-   and the warm cream content canvas.
+   WaveTransition — Organic Cloud Wave (Day White ⇄ Night Dark)
    ═══════════════════════════════════════════════════════════ */
 
 .wave-transition {
@@ -28,6 +26,29 @@
 
 .wave-transition__main {
   filter: drop-shadow(0 -6px 14px rgba(18, 48, 88, 0.08));
+}
+
+.wave-transition__back-path {
+  fill: rgba(255, 253, 248, 0.34);
+  transition: fill 0.75s var(--ease-out);
+}
+
+.wave-transition__main-path {
+  fill: rgba(255, 253, 248, 0.46);
+  transition: fill 0.75s var(--ease-out);
+}
+
+/* Night mode: low white clouds transform into deep dark clouds */
+[data-theme="night"] .wave-transition__back-path {
+  fill: rgba(26, 36, 62, 0.56);
+}
+
+[data-theme="night"] .wave-transition__main-path {
+  fill: rgba(11, 16, 30, 0.76);
+}
+
+[data-theme="night"] .wave-transition__main {
+  filter: drop-shadow(0 -8px 20px rgba(0, 0, 0, 0.42));
 }
 
 @media (max-width: 768px) {

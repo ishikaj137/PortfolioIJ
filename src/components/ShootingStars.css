@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════════
+   ShootingStars — Random Luminous Falling Stars (Night Mode)
+   ═══════════════════════════════════════════════════════════ */
+
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.shooting-star {
+  position: absolute;
+  transform: rotate(var(--star-angle, 32deg));
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.shooting-star__streak {
+  position: relative;
+  display: block;
+  width: var(--star-length, 140px);
+  height: 1.8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(196, 220, 255, 0.35) 55%,
+    rgba(244, 248, 255, 0.92) 92%,
+    #ffffff 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(210, 230, 255, 0.85));
+  opacity: 0;
+  animation: shooting-star-fall var(--star-duration, 1s) cubic-bezier(0.16, 0.72, 0.32, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Bright glowing star head at the leading tip */
+.shooting-star__streak::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 8px 2px rgba(255, 255, 255, 0.95),
+    0 0 18px 4px rgba(176, 212, 255, 0.7);
+}
+
+@keyframes shooting-star-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleX(0.35);
+  }
+  15% {
+    opacity: var(--star-brightness, 0.95);
+    transform: translate3d(calc(var(--star-distance, 300px) * 0.2), 0, 0) scaleX(1);
+  }
+  75% {
+    opacity: var(--star-brightness, 0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--star-distance, 300px), 0, 0) scaleX(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shooting-stars {
+    display: none;
+  }
+}

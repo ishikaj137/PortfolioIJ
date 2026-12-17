@@ -4,10 +4,24 @@
 
 .contact {
   padding: clamp(72px, 10vw, 132px) 0;
-  background: var(--text-dark);
+  background: #1A1A1A;
   color: var(--text-cream);
   position: relative;
   overflow: hidden;
+  transition: background 0.75s var(--ease-out);
+}
+
+[data-theme="night"] .contact {
+  background: rgba(7, 10, 20, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="night"] .contact__link--primary {
+  color: #0E1528;
+}
+
+[data-theme="night"] .footer {
+  background: rgba(5, 8, 16, 0.94);
 }
 
 /* Background texture */

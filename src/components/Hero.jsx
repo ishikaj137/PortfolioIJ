@@ -80,11 +80,12 @@ export default function Hero() {
         </svg>
       </div>
 
-      {/* ── Layer 3: Dimensional Striped Sun with Golden Glow & Fluffy Clouds ── */}
+      {/* ── Layer 3: Celestial Body (Striped Sun ⇄ Luminous White Moon) & Clouds ── */}
       <div ref={sunRef} className="hero__sun-wrap" aria-hidden="true">
         <div className="hero__sun-glow" />
         <div className="hero__sun-haze" />
 
+        {/* Day: 3D Illustrated Striped Sun */}
         <div className="hero__sun">
           <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -130,19 +131,65 @@ export default function Hero() {
           </svg>
         </div>
 
+        {/* Night: Illustrated Luminous White Moon */}
+        <div className="hero__moon">
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="moon-surface" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="52%" stopColor="#F1F5FF" />
+                <stop offset="86%" stopColor="#D7E0F2" />
+                <stop offset="100%" stopColor="#B8C5DF" />
+              </radialGradient>
+
+              <radialGradient id="moon-rim" cx="50%" cy="50%" r="50%">
+                <stop offset="84%" stopColor="#FFFFFF" stopOpacity="0" />
+                <stop offset="96%" stopColor="#FFFFFF" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#DCE8FF" stopOpacity="0.8" />
+              </radialGradient>
+            </defs>
+
+            {/* Organic hand-drawn circular moon body */}
+            <path
+              d="M120,18 C175,19 221,63 222,118 C223,174 178,221 121,222 C65,223 18,177 17,121 C16,66 64,17 120,18 Z"
+              fill="url(#moon-surface)"
+            />
+
+            {/* Soft illustrated lunar craters */}
+            <circle cx="86" cy="88" r="19" fill="#CBD5EA" opacity="0.42" />
+            <circle cx="82" cy="85" r="14" fill="#E3EAF8" opacity="0.4" />
+            <circle cx="152" cy="76" r="12" fill="#C7D2E8" opacity="0.38" />
+            <circle cx="136" cy="146" r="24" fill="#C4CFE6" opacity="0.36" />
+            <circle cx="131" cy="142" r="18" fill="#DCE5F7" opacity="0.34" />
+            <circle cx="72" cy="152" r="10" fill="#C8D3E9" opacity="0.35" />
+            <circle cx="170" cy="120" r="8" fill="#C4CFE6" opacity="0.32" />
+
+            {/* Crisp luminous rim */}
+            <path
+              d="M120,18 C175,19 221,63 222,118 C223,174 178,221 121,222 C65,223 18,177 17,121 C16,66 64,17 120,18 Z"
+              fill="url(#moon-rim)"
+              stroke="rgba(255, 255, 255, 0.72)"
+              strokeWidth="1.5"
+            />
+          </svg>
+        </div>
+
         {/* Left fluffy cloud */}
         <div className="hero__sun-cloud hero__sun-cloud--left">
           <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg">
             <path
+              className="hero__cloud-shadow"
               d="M25,85 C25,65 42,50 62,55 C70,35 98,28 116,42 C132,40 148,54 145,72 C154,78 152,94 138,98 L25,98 Z"
               fill="#E5DFD4"
               opacity="0.4"
             />
             <path
+              className="hero__cloud-body"
               d="M20,80 C20,60 38,46 58,50 C66,30 94,22 112,38 C128,35 144,50 140,68 C150,74 148,90 134,92 L20,92 Z"
               fill="#FFFDF8"
             />
             <path
+              className="hero__cloud-rim"
               d="M75,26 C90,20 108,26 118,40"
               fill="none"
               stroke="#FFF9E9"
@@ -156,15 +203,18 @@ export default function Hero() {
         <div className="hero__sun-cloud hero__sun-cloud--right">
           <svg viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg">
             <path
+              className="hero__cloud-shadow"
               d="M22,88 C22,68 40,55 60,60 C70,42 96,38 112,50 C128,48 144,60 140,78 C152,82 152,100 138,104 L22,104 Z"
               fill="#E5DFD4"
               opacity="0.4"
             />
             <path
+              className="hero__cloud-body"
               d="M18,82 C18,62 36,50 56,54 C66,36 92,32 108,44 C124,42 140,54 136,72 C148,76 148,94 134,98 L18,98 Z"
               fill="#FFFDF8"
             />
             <path
+              className="hero__cloud-rim"
               d="M22,62 C34,48 50,46 62,54"
               fill="none"
               stroke="#FFF9E9"
@@ -178,6 +228,7 @@ export default function Hero() {
         <div className="hero__sun-cloud hero__sun-cloud--top">
           <svg viewBox="0 0 110 50" xmlns="http://www.w3.org/2000/svg">
             <path
+              className="hero__cloud-body"
               d="M10,35 C10,22 24,14 36,18 C44,8 60,8 70,16 C80,14 92,22 90,32 C98,35 96,44 88,46 L10,46 Z"
               fill="#FFFDF8"
               opacity="0.92"
